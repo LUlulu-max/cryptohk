@@ -1,0 +1,205 @@
+[
+  {
+    "input_text": "我想了解USDT的清洁度验证流程...",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.9556632041931152,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 1,
+      "class_name": "usdt_cleanliness_verification",
+      "confidence": 0.5558314919471741,
+      "description": "USDT cleanliness verification"
+    },
+    "pipeline_confidence": 0.7557473480701447,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the USDT cleanliness verification category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "USDT的兑换手续费是多少？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.6195927858352661,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 15,
+      "class_name": "transaction_fee",
+      "confidence": 0.9866851568222046,
+      "description": "Transaction fee"
+    },
+    "pipeline_confidence": 0.8031389713287354,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the Transaction fee category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "24小时商店的地址在哪里？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.9607512950897217,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 10,
+      "class_name": "24h_store_address",
+      "confidence": 0.9898706078529358,
+      "description": "24-hour store address"
+    },
+    "pipeline_confidence": 0.9753109514713287,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the 24-hour store address category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "我的账户被冻结了，怎么解冻？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.9414388537406921,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 8,
+      "class_name": "account_opening_procedure",
+      "confidence": 0.3205650746822357,
+      "description": "Account opening procedure"
+    },
+    "pipeline_confidence": 0.6310019642114639,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the Account opening procedure category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "如何修改我的交易密码？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.9381778836250305,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 14,
+      "class_name": "specific_coin_availability",
+      "confidence": 0.6317046284675598,
+      "description": "Specific coin availability"
+    },
+    "pipeline_confidence": 0.7849412560462952,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the Specific coin availability category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "我的USDT转账失败了，怎么办？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.9596796631813049,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 17,
+      "class_name": "deposit_source_clarification",
+      "confidence": 0.40207573771476746,
+      "description": "Deposit source clarification"
+    },
+    "pipeline_confidence": 0.6808777004480362,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the Deposit source clarification category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "如何申请提高我的交易限额？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.9614302515983582,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 12,
+      "class_name": "purchase_limit_clarification",
+      "confidence": 0.8597748279571533,
+      "description": "Purchase limit clarification"
+    },
+    "pipeline_confidence": 0.9106025397777557,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the Purchase limit clarification category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "我的身份验证失败了，需要重新提交吗？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 0,
+      "class_name": "general_inquiry",
+      "confidence": 0.8781487345695496,
+      "description": "General consultation, including basic information queries"
+    },
+    "bert_b_30class": {
+      "class_id": 20,
+      "class_name": "trading_process",
+      "confidence": 0.2865069508552551,
+      "description": "Trading process"
+    },
+    "pipeline_confidence": 0.5823278427124023,
+    "response": "Based on your inquiry, this is a General consultation, including basic information queries, specifically belonging to the Trading process category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "今天天气怎么样？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 1,
+      "class_name": "trading_service",
+      "confidence": 0.9498266577720642,
+      "description": "Trading-related services, such as buying, selling, exchanging, etc."
+    },
+    "bert_b_30class": {
+      "class_id": 11,
+      "class_name": "branch_locations_hours",
+      "confidence": 0.13655851781368256,
+      "description": "Branch locations and hours"
+    },
+    "pipeline_confidence": 0.5431925877928734,
+    "response": "Based on your inquiry, this is a Trading-related services, such as buying, selling, exchanging, etc., specifically belonging to the Branch locations and hours category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "你吃饭了吗？",
+    "strategy": "no_response",
+    "bert_a_4class": {
+      "class_id": 2,
+      "class_name": "unrelated_questions",
+      "confidence": 0.9919946193695068,
+      "description": "Questions unrelated to cryptocurrency, such as what's the weather like today"
+    },
+    "response": null,
+    "message": "This type of question is temporarily not answered",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  },
+  {
+    "input_text": "现在几点了？",
+    "strategy": "bert_b_classification",
+    "bert_a_4class": {
+      "class_id": 1,
+      "class_name": "trading_service",
+      "confidence": 0.9848092198371887,
+      "description": "Trading-related services, such as buying, selling, exchanging, etc."
+    },
+    "bert_b_30class": {
+      "class_id": 10,
+      "class_name": "24h_store_address",
+      "confidence": 0.3310469090938568,
+      "description": "24-hour store address"
+    },
+    "pipeline_confidence": 0.6579280644655228,
+    "response": "Based on your inquiry, this is a Trading-related services, such as buying, selling, exchanging, etc., specifically belonging to the 24-hour store address category.",
+    "timestamp": "<torch.cuda.Event uninitialized>"
+  }
+]

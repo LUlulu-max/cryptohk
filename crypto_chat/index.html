@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Expert Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1><i class="fas fa-robot"></i> Crypto Expert AI</h1>
+            <div class="status-indicator">
+                <span id="status-dot" class="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        Hello! I'm your Crypto Expert AI assistant. I can help you with questions about cryptocurrency, blockchain technology, DeFi protocols, and more. How can I assist you today?
+                    </div>
+                    <div class="message-time">Now</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input type="text" id="messageInput" placeholder="Ask me about cryptocurrency, blockchain, DeFi..." autocomplete="off">
+                <button id="sendButton" class="send-button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="quick-questions">
+                <button class="quick-btn" data-question="What is Bitcoin?">What is Bitcoin?</button>
+                <button class="quick-btn" data-question="How does DeFi work?">How does DeFi work?</button>
+                <button class="quick-btn" data-question="What are smart contracts?">Smart Contracts</button>
+                <button class="quick-btn" data-question="Explain blockchain technology">Blockchain Basics</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>AI is thinking...</p>
+    </div>
+
+    <!-- Settings panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>Settings</h3>
+            <button id="closeSettings" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <label for="apiUrl">API Base URL:</label>
+                <input type="text" id="apiUrl" value="http://localhost:8001">
+            </div>
+            <div class="setting-item">
+                <label for="conversationId">Conversation ID:</label>
+                <input type="text" id="conversationId" value="" placeholder="Auto-generated">
+            </div>
+            <div class="setting-item">
+                <button id="clearChat" class="clear-btn">Clear Chat History</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings button -->
+    <button id="settingsButton" class="settings-button">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+services:
+  crypto_expert:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONPATH=/app
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMA_PERSIST_DIR=/app/data/chroma_db
+    env_file:
+      - config/.env
+    volumes:
+      - app_data:/app/data
+      - app_logs:/app/logs
+    depends_on:
+      - ollama
+      - chromadb
+      - dynamodb-local
+    networks:
+      - crypto_network
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    expose:
+      - 11434
+    networks:
+      - crypto_network
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "ollama serve &
+       sleep 3 &&
+       ollama pull gemma3:latest &&
+       wait"
+
+  chromadb:
+    image: chromadb/chroma:0.4.24
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - ANONYMIZED_TELEMETRY=False
+    networks:
+      - crypto_network
+    restart: unless-stopped
+
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    ports:
+      - "8002:8000"  # Changed port to avoid conflict with ChromaDB
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory"]
+    networks:
+      - crypto_network
+    restart: unless-stopped
+
+networks:
+  crypto_network:
+    driver: bridge
+
+volumes:
+  app_data:
+  app_logs:
+  ollama_data:
+  chroma_data:
+  dynamodb_data:

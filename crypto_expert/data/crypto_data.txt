@@ -1,0 +1,516 @@
+[
+  {
+    "id": 0,
+    "question": {
+      "english": "Can I make a phone call?",
+      "chinese": "方便下電話嘛"
+    },
+    "response": {
+      "english": "To improve response efficiency, please use text inquiries, as we do not accept calls at this time. For phone inquiries, you may contact us during office hours at (852) 2328 3381 / (852) 2358 3378 / (852) 2788 3088.",
+      "chinese": "為提高回覆效率，請使用文字查詢，暫不接受通話，敬請諒解。如果需要電話查詢，可於辦公時間致電 (852) 2328 3381 / (852) 2358 3378 / (852) 2788 3088。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "communication inquiry",
+      "date": "2025-07-16",
+      "intent": "phone call"
+    }
+  },
+  
+  {
+    "id": 1,
+    "question": {
+      "english": "How do you prove that your USDT is clean?",
+      "chinese": "怎樣證明你們的U幣是乾淨的？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. We adhere to strict compliance requirements to ensure all transactions are transparent and traceable. Our practices include:\n1. KYC Verification: All customers must complete the 'Know Your Customer' (KYC) process, providing identification documents to verify their identity and ensure no suspicious background.\n2. Blockchain Tracking: For cryptocurrency transactions, we use professional on-chain analysis tools to track fund flows, ensuring no association with illicit activities or tainted funds.",
+      "chinese": "您好！感謝您的查詢。我們遵循嚴格的合規要求，確保所有交易透明且可追溯。以下是我們的做法：\n1. KYC驗證：所有客戶需完成「了解您的客戶」（KYC）程序，提供身份證明文件，確保身份真實且無可疑背景。\n2. 區塊鏈追蹤：對於加密貨幣交易，我們使用專業的鏈上分析工具，追蹤資金流向，確保沒有與黑錢或非法活動相關的記錄。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency compliance inquiry",
+      "date": "2025-07-16",
+      "intent": "USDT Cleanliness Verification"
+    }
+  },
+  {
+    "id": 2,
+    "question": {
+      "english": "Where does your USDT come from?",
+      "chinese": "你們的U 是從那兒來的？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. We adhere to strict compliance requirements to ensure all transactions are transparent and traceable. Our practices include:\n1. KYC Verification: All customers must complete the 'Know Your Customer' (KYC) process, providing identification documents to verify their identity and ensure no suspicious background.\n2. Blockchain Tracking: For cryptocurrency transactions, we use professional on-chain analysis tools to track fund flows, ensuring no association with illicit activities or tainted funds.",
+      "chinese": "您好！感謝您的查詢。我們遵循嚴格的合規要求，確保所有交易透明且可追溯。以下是我們的做法：\n1. KYC驗證：所有客戶需完成「了解您的客戶」（KYC）程序，提供身份證明文件，確保身份真實且無可疑背景。\n2. 區塊鏈追蹤：對於加密貨幣交易，我們使用專業的鏈上分析工具，追蹤資金流向，確保沒有與黑錢或非法活動相關的記錄。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency compliance inquiry",
+      "date": "2025-07-16",
+      "intent": "USDT Source Verification"
+    }
+  },
+  {
+    "id": 3,
+    "question": {
+      "english": "The stablecoin ordinance takes effect on August 1. Will it affect you? Will you have a license?",
+      "chinese": "穩定幣條例8月1日生效，對你們有沒有影響？會有牌嗎？"
+    },
+    "response": {
+      "english": "No impact. According to the Stablecoin Ordinance effective from August 1, 2025, in Hong Kong SAR, we clarify that the ordinance only regulates stablecoin issuance and does not affect regular cryptocurrency trading. All cryptocurrency transactions will continue to operate under existing regulations without restrictions from the new ordinance. If you have any further questions, please contact us for more information.",
+      "chinese": "沒有影響。根據香港特別行政區於2025年8月1日起生效的《穩定幣法案》，我們謹此澄清，該法案僅規範穩定幣發行，並不影響加密貨幣的正常買賣。所有加密貨幣交易將繼續按現行法規進行，不受新法案限制。如有任何疑問，請聯繫我們以獲取進一步資訊。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "regulatory inquiry",
+      "date": "2025-07-16",
+      "intent": "Stablecoin Ordinance Impact"
+    }
+  },
+  {
+    "id": 4,
+    "question": {
+      "english": "If my 24 seed phrase is given to someone else, can it be reset on the original wallet? Is one wallet tied to one seed phrase? If I change my phone, can the original seed phrase still be used?",
+      "chinese": "如果我的24個助記詞給了別人，可以在原有的錢包上重新設置嗎？還是一個錢包跟一組助記詞？如手機換了，原有的助記詞可以用嗎？"
+    },
+    "response": {
+      "english": "As long as you have the 24 seed phrase, you can recover your wallet in any wallet application that supports it. Even if you change your phone, the original seed phrase can still be used to recover the wallet without issues. Each seed phrase is tied to a unique wallet address, so one wallet is bound to one seed phrase. However, if your 24 seed phrase has been exposed to others, we strongly recommend resetting your wallet immediately by creating a new wallet with a new 24 seed phrase and transferring the funds from the original wallet to the new one to avoid potential asset risks. For further guidance on wallet security, we offer expert services, including wallet security emergency consultation, asset transfer, and risk management, at a fee of HKD 2,000 per hour. If you have other questions, feel free to contact us!",
+      "chinese": "只要您擁有24個助記詞，您可以在任何支援該助記詞的錢包應用程式中恢復您的錢包。即使更換了手機，原有的助記詞仍然可以使用，無需擔心錢包無法恢復。每組助記詞對應一個唯一的錢包地址，因此一個錢包與一組助記詞是綁定的。然而，如果您的24個助記詞已經洩露給他人，為確保錢包安全，我們強烈建議您立即重設錢包，即創建一個新的錢包並生成一組新的24個助記詞，然後將原錢包中的資金轉移到新錢包中，以避免潛在的資產風險。若您想進一步了解錢包安全或需要專業指導，歡迎考慮我們的專家服務，包括錢包安全應急諮詢、資產轉移與風險管理等等，費用為每小時HKD 2,000。如有其他問題，隨時聯繫我們！"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency wallet inquiry",
+      "date": "2025-07-16",
+      "intent": "Wallet Seed Phrase Management"
+    }
+  },
+  {
+    "id": 5,
+    "question": {
+      "english": "If I receive tainted USDT, can I still transfer it out? What if the USDT is frozen by Binance?",
+      "chinese": "如發現收到的幣是黑U，是否不能轉出？或U幣被幣安凍結，怎麼辦？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. Regarding receiving potentially tainted USDT, based on the nature of blockchain and cryptocurrency transactions, if USDT is flagged as being involved in suspicious activities (e.g., identified as high-risk by exchanges or blockchain analytics), it may be restricted and unable to be transferred out. If you suspect your USDT is tainted or frozen by Binance, our expert services can provide professional assistance, including analyzing the reason for the freeze, legal consultation, and fund safety advice. Our expert services are charged at HKD 2,000 per hour, offering one-on-one guidance to help resolve complex wallet or fund issues. To book a session or learn more, feel free to contact us!",
+      "chinese": "感謝您的查詢。關於您提到收到疑似有問題的USDT，根據一般區塊鏈和虛擬貨幣交易的特性，若USDT被標記為涉及異常活動（例如被交易所或區塊鏈分析機構識別為高風險資金），可能會受到限制，導致無法直接轉出。若懷疑您的USDT有問題或被幣安凍結，我們的專家服務可為您提供專業協助。服務包括分析凍結原因、法律諮詢、資金安全建議。我們的專家服務費用為每小時HKD 2,000，通過一對一指導，協助您解決錢包或資金相關的複雜問題。如需預約或了解更多詳情，歡迎隨時聯繫我們！"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency compliance inquiry",
+      "date": "2025-07-16",
+      "intent": "Tainted USDT Handling"
+    }
+  },
+  
+  {
+    "id": 6,
+    "question": {
+      "english": "Is there a way to earn interest like a bank by holding cryptocurrencies?",
+      "chinese": "佢有冇得好似銀行咁樣擺喺度收息"
+    },
+    "response": {
+      "english": "Thank you for your inquiry! There are indeed platforms that allow earning interest on cryptocurrencies. However, as you may know, many such platforms or projects carry fraud risks, so thorough research and risk assessment are essential before investing. To help you enter the crypto investment space safely and professionally, we recommend the following services:\n- Foundational Course: Covers cryptocurrency basics, trading strategies, and risk management. Fee: HKD 1,000 per session, 4 sessions total.\n- Expert Consultation: Includes crypto trading strategies, blockchain technology guidance, and legal consultation. Fee: HKD 2,000 per hour.\nContact us via WhatsApp to book or learn more. Our team is ready to provide professional support!",
+      "chinese": "您好！坊間確實存在一些渠道允許通過虛擬貨幣獲得利息回報。然而，正如您所知，當中不少網站或項目存在詐騙風險，因此投資前務必謹慎，進行充分的研究和風險評估。為了幫助您更安全、更專業地進入虛擬資產投資領域，我們誠意推薦以下服務：\n- 基礎課程：內容涵蓋虛擬貨幣基礎知識、交易買賣策略、風險管理等。費用：每堂港幣1,000元，共4堂。\n- 專家團隊諮詢服務：服務範圍包括虛擬資產交易策略、區塊鏈技術指導、虛擬資產相關法律諮詢。費用：每小時港幣2,000元。\n歡迎通過 WhatsApp 預約課程或諮詢服務詳情。我們的團隊隨時為您提供專業支援！"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency investment inquiry",
+      "date": "2025-07-16",
+      "intent": "Crypto Interest"
+    }
+  },
+  {
+    "id": 7,
+    "question": {
+      "english": "How do I transfer USDT from an existing wallet like Binance to a new cold wallet?",
+      "chinese": "怎樣從原有的錢包如幣安把U幣轉移到新的冷錢包上？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. We primarily focus on addressing OTC trading and related questions. However, to assist you in securely managing cryptocurrencies, we offer a foundational course covering cold wallet setup and use, asset transfer operations, and cryptocurrency basics. The course fee is HKD 1,000 per session, with a total of 4 sessions, providing one-on-one guidance to help you start safely and professionally in the crypto space. To enroll or learn more, contact us anytime!",
+      "chinese": "感謝您的查詢。我們主要專注於解答OTC交易及其相關問題。然而，為了協助您更好地管理虛擬貨幣並確保安全，我們提供專門的基礎課程，內容包括：冷錢包的設置與使用、資產轉移操作、虛擬貨幣基礎知識等等，課程費用為每堂HKD 1,000，共4堂，通過一對一指導，幫助您在虛擬貨幣領域更安全、更專業地起步。如需報讀課程或了解更多詳情，歡迎隨時聯繫我們！"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency wallet inquiry",
+      "date": "2025-07-16",
+      "intent": "Wallet Transfer Guidance"
+    }
+  },
+  {
+    "id": 8,
+    "question": {
+      "english": "How to open an account?",
+      "chinese": "怎樣開戶？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. Regarding account opening services, we currently do not offer direct account opening. However, to support you in starting safely and professionally in the cryptocurrency space, we provide a comprehensive foundational course. This course covers essential topics such as cryptocurrency basics, market analysis, and risk management. The fee is HKD 1,000 per session, with a total of 4 sessions, designed to equip you with the knowledge and confidence to navigate the cryptocurrency market.",
+      "chinese": "您好！感謝您的查詢。關於開戶服務，我們目前不提供直接的開戶服務，但我們能為您提供基礎課程，內容涵蓋虛擬貨幣基礎知識、市場分析、風險管理等，收費為每堂港幣1,000元，共4堂，助您在虛擬貨幣領域更安全、更專業地起步。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency account inquiry",
+      "date": "2025-07-16",
+      "intent": "Account Opening Procedure"
+    }
+  },
+  {
+    "id": 9,
+    "question": {
+      "english": "What is the difference between a cold wallet and a hot wallet?",
+      "chinese": "冷錢包和熱錢包的分別？"
+    },
+    "response": {
+      "english": "A cold wallet is an offline cryptocurrency wallet, offering high security but less convenience, ideal for storing large amounts of assets. A hot wallet is connected to the internet, making transactions convenient but less secure, suitable for daily small transactions. It is recommended to use both in combination and back up private keys. To learn more, we offer a foundational course covering cold wallet setup, asset transfers, crypto basics, and trading strategies. The course fee is HKD 1,000 per session, with 4 sessions total, providing one-on-one guidance to help you start safely and professionally. Contact us to enroll or learn more!",
+      "chinese": "冷錢包是離線的加密貨幣錢包，安全性高但使用麻煩，適合存放大額資產。熱錢包連網，交易方便但安全性低，適合日常小額使用。建議兩者結合使用，並備份私鑰。如想了解更多，我們提供專門的基礎課程，內容包括：冷錢包的設置與使用、資產轉移操作、虛擬貨幣基礎知識、交易策略等等，課程費用為每堂HKD 1,000，共4堂，通過一對一指導，幫助您在虛擬貨幣領域更安全、更專業地起步。如需報讀課程或了解更多詳情，歡迎隨時聯繫我們！"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency wallet inquiry",
+      "date": "2025-07-16",
+      "intent": "Wallet Type Comparison"
+    }
+  },
+  {
+    "id": 10,
+    "question": {
+      "english": "Where is the 24-hour store address?",
+      "chinese": "24小時店地址在哪里？"
+    },
+    "response": {
+      "english": "Day & Night Trading Centre\nThank you for your inquiry. The Day & Night Trading Centre is a 24/7 self-service facility provided by Crypto HK for purchasing USDT, allowing customers to trade at any time. The centre is located at Shop 55, 1/F, Admiralty Centre, Admiralty, Hong Kong (Admiralty MTR Exit A, turn right on the first floor, located at Tower 2 Lift Lobby).\nTo use the Day & Night Trading Centre, you can become a member by either:\n- Paying a one-time membership fee of HKD 500; or\n- Completing transactions totaling HKD 200,000 or more per day for 7 consecutive days, and submitting proof of transactions via WhatsApp to our team for verification.",
+      "chinese": "日夜交易中心\n感謝您的查詢。日夜交易中心是Crypto HK提供的一項24小時自助購買USDT的服務，方便客戶隨時進行交易。中心位於香港金鐘海富中心1樓55號舖（金鐘站A出口上一層右轉，位於二座寫字樓大堂）。\n若您希望使用日夜交易中心，可選擇以下任一方式成為會員：\n繳付一次性會員年費港幣500元；或\n連續7日每日交易金額達港幣200,000元或以上，並請將相關交易證明通過WhatsApp發送至我們的團隊進行驗證。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "24/7 trading center inquiry",
+      "date": "2025-07-16",
+      "intent": "24-hour Store Address"
+    }
+  },
+  {
+    "id": 11,
+    "question": {
+      "english": "Hi, does Crypto HK have another branch in Central? If so, what are the operating hours?",
+      "chinese": "請問中環仲有冇分店，如果有營業時間係幾多？謝謝"
+    },
+    "response": {
+      "english": "Crypto HK\n\n📍Central Trading & Education Centre\nUnit 13, 15/F, 9 Queen’s Rd, Central, Hong Kong (MTR Exit G via Landmark)\nMon-Fri 10 a.m. - 7 p.m.\nClosed on Saturday, Sunday & public holidays\n\n📍Admiralty Trading Centre\nShop 51, 1/F Admiralty Centre, Admiralty, Hong Kong (Admiralty MTR Exit A) [Tower 2 Lift Lobby]\nMon-Fri 9 a.m. - 8 p.m.\nSat 9 a.m. - 6 p.m.\nSun 12 p.m. - 6 p.m.\nPublic holidays: See announcements\n\n📍Tsuen Wan Trading Centre\nShop 78, 1/F Tsuen Fung Centre, Tsuen Wan (Tsuen Wan MTR Exit C) [Footbridge Level]\nMon-Fri 11 a.m. - 8 p.m.\nSat 12 p.m. - 6 p.m\nClosed on Sun & public holidays\n\n📍Day & Night Trading Centre\nShop 55, 1/F, Admiralty Centre, Admiralty, Hong Kong\nDaily: 24/7\n\n📱 Phone number: (852) 2328 3381 (Central) / (852) 2358 3378 (Admiralty) / (852) 2788 3088 (Tsuen Wan)\nInstagram: crypto.hongkong\nFacebook: Crypto HK",
+      "chinese": "Crypto HK 香港加密資產\n\n📍Central Trading & Education Centre 中環交易中心及教育中心\nUnit 13, 15/F, 9 Queen’s Rd, Central, Hong Kong (MTR Exit G)\n中環皇后大道中9號15樓13室 (港鐵站G出口穿過置地廣場)\nMon-Fri 一至五: 10 a.m. - 7 p.m.\nClosed on Sat, Sun & public holidays 星期六、日及公眾假期休息\n\n📍Admiralty Trading Centre 金鐘交易中心\nShop 51, 1/F Admiralty Centre, Admiralty, Hong Kong (Admiralty MTR Exit A) [Tower 2 Lift Lobby]\n香港金鐘海富中心1樓51號舖 (金鐘站A出口上一層右轉) [二座寫字樓大堂]\nMon-Fri 星期一至五9 a.m. - 8 p.m.\nSat 星期六 9 a.m. - 6 p.m.\nSun 星期日 12 p.m. - 6 p.m.\nPublic holidays 公眾假期 See announcements 請留意通告\n\n📍Tsuen Wan Trading Centre 荃灣交易中心\nShop 78, 1/F Tsuen Fung Centre, Tsuen Wan (Tsuen Wan MTR Exit C) [Footbridge Level]\n荃灣荃豐中心商場1樓78號舖 (荃灣站C出口)\nMon-Fri 星期一至五11 a.m. - 8 p.m.\nSat 星期六 12 p.m. - 6 p.m\nClosed on Sun & public holidays 星期日及公眾假期休息\n\n📍Day & Night Trading Centre 日夜交易中心\nDaily 每日: 24/7 24小時營業\n\n📱 Phone number電話: (852) 2328 3381 (Central 中環) / (852) 2358 3378 (Admiralty 金鐘) / (852) 2788 3088 (Tsuen Wan 荃灣)\nInstagram: crypto.hongkong\nFacebook: Crypto HK 香港加密資產"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "business hours inquiry",
+      "date": "2025-07-16",
+      "intent": "Branch Locations and Operating Hours"
+    }
+  },
+  {
+    "id": 12,
+    "question": {
+      "english": "What is the limit I can buy USDT?",
+      "chinese": ""
+    },
+    "response": {
+      "english": "Thank you for your inquiry regarding the purchase of USDT. There is no cap on purchasing virtual currencies. No appointment needed for any amount below 10m HKD or 1m USD.",
+      "chinese": "感謝您的查詢關於購買USDT。購買虛擬貨幣沒有上限。任何低於1000萬港幣或100萬美元的交易無需預約。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency purchase inquiry",
+      "date": "2025-07-16",
+      "intent": "Purchase Limit Clarification"
+    }
+  },
+  {
+    "id": 13,
+    "question": {
+      "english": "Is there a minimum amount for deposits?",
+      "chinese": "請問入金有冇最低消費？"
+    },
+    "response": {
+      "english": "Regarding deposits, our minimum amount is HKD 500. We recommend depositing HKD 3,000 or more to obtain a more favorable exchange rate.",
+      "chinese": "關於入金，我們的最低消費金額為500港幣。我們建議入金金額為3000港幣或以上，以獲得更優惠的兌換率。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency deposit inquiry",
+      "date": "2025-07-16",
+      "intent": "Minimum Deposit Clarification"
+    }
+  },
+  {
+    "id": 14,
+    "question": {
+      "english": "Do you sell SOL coins?",
+      "chinese": "請問有賣Sol幣嗎？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. Crypto HK supports trading over 10,000 cryptocurrencies, including but not limited to BTC, USDT, USDC, ETH, SOL, XRP, etc. To provide a quote for purchasing cryptocurrencies, please provide the following details:\n1. Which coin?\n2. Buy / Sell coin\n3. Amount of coin\n4. Currency (HKD/USD/CNY/Others)",
+      "chinese": "您好！感謝您的查詢。Crypto HK 支援超過10,000種加密貨幣交易，包括但不限於BTC、USDT、USDC、ETH、SOL、XRP等。如您有興趣購買加密貨幣，請提供以下資料，以便我們為您提供報價：\n1. 那一種幣\n2. 買/賣幣\n3. 數量\n4. 貨幣 (HKD/USD/CNY/其他)"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency transaction inquiry",
+      "date": "2025-07-16",
+      "intent": "Specific Coin Availability"
+    }
+  },
+  {
+    "id": 15,
+    "question": {
+      "english": "Are there any transaction fees?",
+      "chinese": "請問有沒有手續費？"
+    },
+    "response": {
+      "english": "No.",
+      "chinese": "沒有"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency transaction inquiry",
+      "date": "2025-07-16",
+      "intent": "Transaction Fee"
+    }
+  },
+  {
+    "id": 16,
+    "question": {
+      "english": "Do I need to make an appointment to sell USDT, and what do I need to bring?",
+      "chinese": "我要賣USDT的話需要預約嗎？是否要帶什麼東西？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. For transactions exceeding HKD 100,000, we recommend making an appointment to ensure a smooth process. You can contact our customer service team via WhatsApp (+852 5308 6000) to schedule. To comply with Hong Kong’s KYC and AML regulations, selling cryptocurrencies (except through Binance) requires providing a valid ID or passport (original or clear copy). Thank you for your cooperation and understanding.",
+      "chinese": "您好！感謝您的查詢。若交易金額超過港幣10萬元，為確保交易順利進行，建議您提前預約。您可透過WhatsApp（+852 5308 6000）聯繫我們的客戶服務團隊進行預約。為符合香港執法部門的KYC及AML法規要求，除幣安 (Binance) 交易所外，出售加密貨幣均需提供有效身份證或護照 (正本或清晰副本)。感謝您的配合與理解。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency transaction inquiry",
+      "date": "2025-07-16",
+      "intent": "Cryptocurrency Transaction Inquiry"
+    }
+  },
+  {
+    "id": 17,
+    "question": {
+      "english": "Which account will the funds be deposited from into my account?",
+      "chinese": "同埋會從什麼戶口存入我戶口？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. After you transfer USDT to our company, we will deposit funds into your designated account from our gold company or trading company account. The specific account used will depend on the transaction arrangement at the time. Rest assured, we will ensure a secure and smooth transfer process. Feel free to contact us for any further questions!",
+      "chinese": "感謝您的查詢。當您轉帳USDT至我們公司後，我們會從我們的黃金公司或貿易公司戶口進行轉款至您的指定戶口。具體使用哪個戶口將視乎當時的交易安排而定，請您放心，我們會確保轉款過程安全、順暢。如有其他問題，歡迎隨時聯繫我們！"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency transaction inquiry",
+      "date": "2025-07-16",
+      "intent": "Deposit Source Clarification"
+    }
+  },
+  {
+    "id": 18,
+    "question": {
+      "english": "Can I sell 100 BTC daily to you?",
+      "chinese": "每天100枚比特幣賣出俾你，是否可以？"
+    },
+    "response": {
+      "english": "Deposit and Withdrawal Services\nBuy coins\n• Cash - HKD / CNY / USD or other currencies (No appointment needed)\n• Cashier notes and Cash cheque - HKD / CNY / USD\n• Bank transfer - Applicable to corporate bulk purchases only (Please consult our colleagues for details)\n\nSell coins\n• Cash (HKD) - Below 100,000 HKD (No appointment needed) / 100,000 HKD or above (Reservation via WhatsApp / Telegram required)\n• Cash (USD / CNY or other currencies) - Reservation & 1% deposit required\n• Bank transfer (HKD) - 500,000 HKD or above\n• Bank transfer (USD) - 100,000 USD or above\n• Bank deposit (HKD) - Between 50,000 to 100,000 HKD",
+      "chinese": "出入金服務\n購買貨幣\n• 現金 - 港幣 / 人民幣 / 美元或其他貨幣 (無需預約)\n• 現金本票及現金票- 港幣 / 人民幣 / 美元\n• 銀行轉帳 - 只適用於企業大額交易 (詳情請諮詢我們的同事)\n\n出售貨幣\n• 現金 (港幣) - 少於 10 萬港幣 (無需預約) / 10 萬港幣或以上 (需通過 WhatsApp / Telegram 預約)\n• 現金 (美元 / 人民幣或其他貨幣) - 需預約及支付 1% 定金\n• 銀行轉帳 (港幣) - 50 萬港幣或以上\n• 銀行轉帳 (美元) - 10 萬美元或以上\n• 銀行存款 (港幣) - 5 萬至 10 萬港幣"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency transaction inquiry",
+      "date": "2025-07-16",
+      "intent": "Deposit and Withdrawal Services"
+    }
+  },
+  {
+    "id": 19,
+    "question": {
+      "english": "Hi, CryptoHK, do you accept bank transfers to buy USDT?",
+      "chinese": "請問你地做唔做銀行轉帳入U？"
+    },
+    "response": {
+      "english": "Buying coins from us\nWe accept unregistered cashier notes or cash cheque for buying cryptocurrencies. It is more straightforward as KYC process is simpler.\nIf you prefer bank transfer, we only accept transfers from company accounts. Please submit the following documents for approval:\n• Business Registration Certificate (BR)\n• Certificate of Incorporation (CI)\n• Identification of the Company’s Ultimate Beneficial Owner (Company UBO ID)\n• Account statements of 3 months",
+      "chinese": "買幣\n銀行戶口交易一律建議用現金本票或者現金票的形式跟我們交易，可以避免身份確認的繁複程序。\n如果必須以銀行轉賬形式交易，需使用公司帳戶，並事先提交以下四項文件作審批：\n• 商業登記證（BR）\n• 公司註冊證書（CI）\n• 公司最終受益人身份證明（公司 UBO ID）\n• 公司帳戶過去三個月銀行月結單\n請確保所有文件完整並符合相關要求，以確保審批流程順利進行。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "bank transfer payment methods",
+      "date": "2025-07-16",
+      "intent": "Online Bank Transfer Inquiry"
+    }
+  },
+  {
+    "id": 20,
+    "question": {
+      "english": "How do I exchange CNY for USDT?",
+      "chinese": "想問如果用人民幣換USDT，要怎樣做？"
+    },
+    "response": {
+      "english": "Crypto HK Trading Process\n\nBuying Coins\n1. Pay Cash and Scan Address: Hand over the cash and scan the wallet address QR code to transfer the coins.\n2. Receive Coins: After payment verification, the coins are transferred to your wallet.\n\nSelling Coins\n1. Reservation: Reserve the amount you wish to sell (in USD/CNY or HKD) through WhatsApp or Telegram for transactions over HK$100,000.\n2. Send Coins and Provide Identification: For users of non-designated exchanges, send the coins to the specified wallet address and provide your identification for verification.\n3. Receive Cash: Once the coins are verified, collect your cash.",
+      "chinese": "香港加密資產交易流程\n\n購買貨幣\n1. 支付現金並掃描地址：支付現金並掃描錢包地址二維碼以轉移貨幣。\n2. 獲得貨幣：支付驗證後，貨幣將轉入您的錢包。\n\n賣出貨幣\n1. 預約：通過WhatsApp或Telegram預約您希望出售的金額（以美元/人民幣或港幣超過100,000港元），100,000港元以下交易則毋須預約。\n2. 發送貨幣並提供身份證明：對於非指定交易所的用戶，將貨幣發送到指定的錢包地址並提供您的身份證明以進行驗證。\n3. 獲得現金：貨幣驗證後，領取您的現金。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency transaction inquiry",
+      "date": "2025-07-16",
+      "intent": "Trading Process"
+    }
+  },
+  {
+    "id": 21,
+    "question": {
+      "english": "If I visit a physical store to buy cryptocurrencies but don’t have a wallet, how can I proceed?",
+      "chinese": "請問如果去實體店購買虛擬貨幣，但沒有任何錢包，可以怎麼操作？"
+    },
+    "response": {
+      "english": "You need to create a wallet yourself. You can also opt for our installation service, which costs HKD 400 per wallet.",
+      "chinese": "你需要自行創建錢包。你亦可以選擇我們的安裝服務，收費為 HKD 400 / 一個。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency wallet inquiry",
+      "date": "2025-07-16",
+      "intent": "Wallet Setup"
+    }
+  },
+  {
+    "id": 22,
+    "question": {
+      "english": "Does FPS work?",
+      "chinese": "FPS收唔收？"
+    },
+    "response": {
+      "english": "Thank you for your inquiry. Regarding the payment methods for purchasing cryptocurrency, we only accept cash or cashier's checks for transactions. We do not accept bank transfers, FPS, Alipay, or other payment methods at this time. If you have any further questions or require additional assistance, please feel free to contact our team, and we will be happy to assist you.",
+      "chinese": "感謝您的查詢。關於購買加密貨幣的付款方式，我們僅接受現金或現金支票進行交收，暫不接受銀行轉帳、FPS、支付寶或其他支付方式。如您有任何其他問題或需要進一步協助，歡迎隨時聯繫我們的團隊，我們將竭誠為您服務。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "cryptocurrency payment methods",
+      "date": "2025-07-16",
+      "intent": "FPS payment inquiry"
+    }
+  },
+  {
+    "id": 23,
+    "question": {
+      "english": "Hi, I've changed my number, how can I join?",
+      "chinese": "你好，换了一个号码，如何进群"
+    },
+    "response": {
+      "english": "Join our group for latest updates: https://chat.whatsapp.com/LATTk0oB3bDCaaVasEB6fW?mode=ac_t",
+      "chinese": "加入我們的群組以獲取更新: https://chat.whatsapp.com/LATTk0oB3bDCaaVasEB6fW?mode=ac_t"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "group chat",
+      "date": "2025-07-16",
+      "intent": "Group Chat"
+    }
+  },
+  {
+    "id": 24,
+    "question": {
+      "english": "Which cold wallets does your store provide?",
+      "chinese": "貴店提供哪些冷錢包？"
+    },
+    "response": {
+      "english": "",
+      "chinese": ""
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "",
+      "date": "2025-07-16",
+      "intent": "Cold Wallet Type&Price"
+    }
+  },
+  {
+    "id": 25,
+    "question": {
+      "english": "I’d like to ask, which blockchain is used for selling USDC, ERC-20 or TRC-20?",
+      "chinese": "想问一下 卖usdc是用咩公链 erc20还是trc20?"
+    },
+    "response": {
+      "english": "In general, we support sending USDT or other cryptocurrencies with any chain, but generally speaking, TRC-20 and BEP-20 are more commonly used.",
+      "chinese": "總體上，我地支持以任何鏈發送USDT或其他加密貨幣，但一般而言，TRC-20和BEP-20比較多用。"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "",
+      "date": "2025-07-16",
+      "intent": "Network Support"
+    }
+  },
+  {
+    "id": 26,
+    "question": {
+      "english": "What is the exchange rate for USDT to HKD today?",
+      "chinese": "今日U換港咩價？"
+    },
+    "response": {
+      "english": "In accordance to the requirements of Stablecoins Ordinance Section 9 and Securities & Futures Ordinance Schedule 1, Crypto HK hereby ceases to provide stablecoin offers and quotations with immediate effect. However, you may still submit an offer to purchase stablecoins to our company. Should you wish to obtain information regarding prices, you are advised to visit the following authoritative websites or consult a financial advisor. \nOTC Rate : https://otcrate.com \nCoinmarketcap : https://coinmarketcap.com/ \nCoinGecko : https://www.coingecko.com/",
+      "chinese": "根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto HK香港加密資產即日起停止提供穩定幣要約及報價。然而，閣下仍可向本公司提出要約購買穩定幣。如閣下希望了解價格，可向以下權威網站了解或咨詢財務顧問。\nOTC Rate : https://otcrate.com \nCoinmarketcap : https://coinmarketcap.com/ \nCoinGecko : https://www.coingecko.com/"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "",
+      "date": "2025-07-16",
+      "intent": "Rate Inquiry"
+    }
+  },
+  {
+    "id": 27,
+    "question": {
+      "english": "Exchange USDT for HKD",
+      "chinese": "USDT換港币"
+    },
+    "response": {
+      "english": "Please let us know the following details -\n1. Which coin?\n2. Buy / Sell coin\n3. Amount of coin\n4. Currency (HKD/USD/CNY/Others)",
+      "chinese": "請提供以下資料\n1. 那一種幣\n2. 買/賣幣\n3. 數量\n4. 貨幣 (HKD/USD/CNY/其他)"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "the details of exchange",
+      "date": "2025-07-16",
+      "intent": "Exchange Details"
+    }
+  },
+  {
+    "id": 28,
+    "question": {
+      "english": "",
+      "chinese": "早晨\nUSDT\nSell\nHkd 100,000"
+    },
+    "response": {
+      "english": "Deposit and Withdrawal Services\nBuy coins\n• Cash - HKD / CNY / USD or other currencies (No appointment needed)\n• Cashier notes and Cash cheque - HKD / CNY / USD\n• Bank transfer - Applicable to corporate bulk purchases only (Please consult our colleagues for details)\n\nSell coins\n• Cash (HKD) - Below 100,000 HKD (No appointment needed) / 100,000 HKD or above (Reservation via WhatsApp / Telegram required)\n• Cash (USD / CNY or other currencies) - Reservation & 1% deposit required\n• Bank transfer (HKD) - 500,000 HKD or above\n• Bank transfer (USD) - 100,000 USD or above\n• Bank deposit (HKD) - Between 50,000 to 100,000 HKD",
+      "chinese": "出入金服務\n購買貨幣\n• 現金 - 港幣 / 人民幣 / 美元或其他貨幣 (無需預約)\n• 現金本票及現金票- 港幣 / 人民幣 / 美元\n• 銀行轉帳 - 只適用於企業大額交易 (詳情請諮詢我們的同事)\n\n出售貨幣\n• 現金 (港幣) - 少於 10 萬港幣 (無需預約) / 10 萬港幣或以上 (需通過 WhatsApp / Telegram 預約)\n• 現金 (美元 / 人民幣或其他貨幣) - 需預約及支付 1% 定金\n• 銀行轉帳 (港幣) - 50 萬港幣或以上\n• 銀行轉帳 (美元) - 10 萬美元或以上\n• 銀行存款 (港幣) - 5 萬至 10 萬港幣"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "whether there is a need for reservation",
+      "date": "2025-07-16",
+      "intent": "Reservation Requirement"
+    }
+  },
+  {
+    "id": 29,
+    "question": {
+      "english": "Can I book",
+      "chinese": "我可以预约吗"
+    },
+    "response": {
+      "english": "Please hold, our customer service representative will assist you shortly.",
+      "chinese": "请稍候，我们的人工客服即将为您服务"
+    },
+    "metadata": {
+      "language": "bilingual",
+      "context": "Make a reservation",
+      "date": "2025-07-16",
+      "intent": "Make a Reservation"
+    }
+  }
+]
+
+
