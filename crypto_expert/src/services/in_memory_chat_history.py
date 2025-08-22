@@ -74,13 +74,14 @@ class InMemoryChatHistoryManager:
             logger.error(f"Error retrieving history for conversation {conversation_id}: {e}")
             return []
     
-    def format_history_for_context(self, conversation_id: str, limit: int = 10) -> str:
+    def format_history_for_context(self, conversation_id: str, limit: int = 10, lang_variant: str = "en") -> str:
         """
         Format conversation history as a string for use in prompts.
         
         Args:
             conversation_id: Unique identifier for the conversation
             limit: Maximum number of recent messages to include
+            lang_variant: Language variant for the "no history" message
             
         Returns:
             Formatted string of conversation history
@@ -89,11 +90,24 @@ class InMemoryChatHistoryManager:
             messages = self.get_history(conversation_id, limit)
             
             if not messages:
-                return "No previous conversation history."
+                # 多语言的"无历史记录"消息
+                no_history_messages = {
+                    "en": "No previous conversation history.",
+                    "zh-hans": "没有之前的对话历史记录。",
+                    "zh-hant": "沒有之前的對話歷史記錄。"
+                }
+                return no_history_messages.get(lang_variant, no_history_messages["en"])
             
             formatted_lines = []
             for message in messages:
-                role_label = "User" if message.role == "user" else "Assistant"
+                # 根据语言变体设置角色标签
+                if lang_variant == "zh-hans":
+                    role_label = "用户" if message.role == "user" else "助手"
+                elif lang_variant == "zh-hant":
+                    role_label = "用戶" if message.role == "user" else "助手"
+                else:  # English
+                    role_label = "User" if message.role == "user" else "Assistant"
+                
                 # Truncate very long messages for context
                 content = message.content[:500] + "..." if len(message.content) > 500 else message.content
                 formatted_lines.append(f"{role_label}: {content}")
@@ -102,7 +116,12 @@ class InMemoryChatHistoryManager:
             
         except Exception as e:
             logger.error(f"Error formatting history for conversation {conversation_id}: {e}")
-            return "Error retrieving conversation history."
+            if lang_variant == "zh-hans":
+                return "检索对话历史时出错。"
+            elif lang_variant == "zh-hant":
+                return "檢索對話歷史時出錯。"
+            else:
+                return "Error retrieving conversation history."
     
     def clear_conversation(self, conversation_id: str) -> bool:
         """

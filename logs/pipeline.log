@@ -1,0 +1,1000 @@
+2025-08-14 14:46:10,181 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:46:10.181090Z"}
+2025-08-14 14:46:10,187 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2025-08-14 14:46:15,121 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 14:46:15,230 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 14:46:15,938 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 14:46:15,939 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 14:46:15,939 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 14:46:15,939 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 14:46:15,941 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 14:46:15,941 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 14:46:15,941 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 14:46:15,943 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 14:46:15,943 - src.services.question_handler - INFO - Input message: 什么是比特币？... (has Chinese: True)
+2025-08-14 14:46:15,945 - src.services.pipeline_classifier - INFO - Starting classification for text: 什么是比特币？
+2025-08-14 14:46:15,945 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 14:46:15,955 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什么是比特币？' -> normalized='什么是比特币？'
+2025-08-14 14:46:15,956 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 14:46:15,956 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:46:15,956 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:46:15,956 - src.services.pipeline_classifier - INFO - Normalized text: 什么是比特币？
+2025-08-14 14:46:15,957 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 14:46:16,115 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.748)
+2025-08-14 14:46:16,115 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 14:46:16,115 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:46:16,120 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:46:16,120 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 14:46:16,120 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.843
+2025-08-14 14:46:16,120 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:46:16,121 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121021Z"}
+2025-08-14 14:46:16,121 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121245Z"}
+2025-08-14 14:46:16,121 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121326Z"}
+2025-08-14 14:46:16,121 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121375Z"}
+2025-08-14 14:46:16,121 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121413Z"}
+2025-08-14 14:46:18,818 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202B5C0EA50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:18.818853Z"}
+2025-08-14 14:46:18,819 - src.services.question_handler - INFO - Input message: 什麼是比特幣？... (has Chinese: True)
+2025-08-14 14:46:18,820 - src.services.pipeline_classifier - INFO - Starting classification for text: 什麼是比特幣？
+2025-08-14 14:46:18,821 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+2025-08-14 14:46:18,821 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什麼是比特幣？' -> normalized='什麼是比特幣？'
+2025-08-14 14:46:18,822 - src.services.pipeline_classifier - INFO - Detected language: zh-hant
+2025-08-14 14:46:18,822 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:46:18,822 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:46:18,822 - src.services.pipeline_classifier - INFO - Normalized text: 什麼是比特幣？
+2025-08-14 14:46:18,822 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+2025-08-14 14:46:18,828 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.985)
+2025-08-14 14:46:18,828 - src.services.pipeline_classifier - INFO - Response language determined: zh-hant (preference: traditional_chinese)
+2025-08-14 14:46:18,828 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:46:18,834 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:46:18,834 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.909
+2025-08-14 14:46:18,834 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 14:46:18,834 - src.services.standard_answers - INFO - Question 26: Using traditional_chinese for traditional_chinese request
+2025-08-14 14:46:18,834 - src.services.question_handler - INFO - Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+2025-08-14 14:46:18,834 - src.services.question_handler - INFO - Using language: traditional_chinese, Found answer: True
+2025-08-14 14:46:18,834 - src.services.question_handler - INFO - Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+2025-08-14 14:46:18,834 - src.services.question_handler - WARNING - Detected potential encoding corruption in: What is Bitcoin?
+2025-08-14 14:46:18,834 - src.services.question_handler - INFO - Input message: What is Bitcoin?... (has Chinese: False)
+2025-08-14 14:46:18,834 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 14:46:18,834 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 14:46:18,835 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 14:46:18,835 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 14:46:18,835 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 14:46:18,835 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 14:46:18,835 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 14:46:18,853 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 14:46:18,853 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 14:46:18,853 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 14:46:18,853 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 14:46:18,853 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:46:18,853 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.853842Z"}
+2025-08-14 14:46:18,853 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.853977Z"}
+2025-08-14 14:46:18,854 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854048Z"}
+2025-08-14 14:46:18,854 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854095Z"}
+2025-08-14 14:46:18,854 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854139Z"}
+2025-08-14 14:46:21,127 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202C5C94B90>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:21.127732Z"}
+2025-08-14 14:46:21,128 - src.services.question_handler - INFO - Input message: 如何购买以太坊？... (has Chinese: True)
+2025-08-14 14:46:21,129 - src.services.pipeline_classifier - INFO - Starting classification for text: 如何购买以太坊？
+2025-08-14 14:46:21,129 - src.services.pipeline_classifier - INFO - Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+2025-08-14 14:46:21,130 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='如何购买以太坊？' -> normalized='如何购买以太坊？'
+2025-08-14 14:46:21,131 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 14:46:21,131 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:46:21,131 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:46:21,131 - src.services.pipeline_classifier - INFO - Normalized text: 如何购买以太坊？
+2025-08-14 14:46:21,131 - src.services.pipeline_classifier - INFO - Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+2025-08-14 14:46:21,142 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 14:46:21,142 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 14:46:21,143 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:46:21,154 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:46:21,154 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 14:46:21,154 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.748
+2025-08-14 14:46:21,154 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:46:21,154 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154785Z"}
+2025-08-14 14:46:21,154 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154898Z"}
+2025-08-14 14:46:21,154 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154961Z"}
+2025-08-14 14:46:21,155 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.155018Z"}
+2025-08-14 14:46:21,155 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.155068Z"}
+2025-08-14 14:46:23,437 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202C5C95590>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:23.437860Z"}
+2025-08-14 14:46:23,438 - src.services.question_handler - INFO - Input message: 如何購買以太坊？... (has Chinese: True)
+2025-08-14 14:46:23,438 - src.services.pipeline_classifier - INFO - Starting classification for text: 如何購買以太坊？
+2025-08-14 14:46:23,440 - src.services.pipeline_classifier - INFO - Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+2025-08-14 14:46:23,440 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='如何購買以太坊？' -> normalized='如何購買以太坊？'
+2025-08-14 14:46:23,440 - src.services.pipeline_classifier - INFO - Detected language: zh-hant
+2025-08-14 14:46:23,440 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:46:23,440 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:46:23,440 - src.services.pipeline_classifier - INFO - Normalized text: 如何購買以太坊？
+2025-08-14 14:46:23,442 - src.services.pipeline_classifier - INFO - Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+2025-08-14 14:46:23,448 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 14:46:23,448 - src.services.pipeline_classifier - INFO - Response language determined: zh-hant (preference: traditional_chinese)
+2025-08-14 14:46:23,448 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:46:23,454 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:46:23,454 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 14:46:23,454 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.958
+2025-08-14 14:46:23,454 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:46:23,454 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454395Z"}
+2025-08-14 14:46:23,454 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454528Z"}
+2025-08-14 14:46:23,454 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454582Z"}
+2025-08-14 14:46:23,454 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454625Z"}
+2025-08-14 14:46:23,454 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454668Z"}
+2025-08-14 14:46:25,727 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202B5C1B820>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:25.727398Z"}
+2025-08-14 14:50:38,082 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:50:38.082602Z"}
+2025-08-14 14:50:38,089 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-m3
+2025-08-14 14:50:42,851 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 14:50:42,964 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 14:50:43,626 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 14:50:43,626 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 14:50:43,627 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 14:50:43,627 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 14:50:43,628 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 14:50:43,629 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 14:50:43,629 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 14:50:43,630 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 14:50:43,631 - src.services.question_handler - INFO - Input message: 什么是比特币？... (has Chinese: True)
+2025-08-14 14:50:43,633 - src.services.pipeline_classifier - INFO - Starting classification for text: 什么是比特币？
+2025-08-14 14:50:43,633 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 14:50:43,642 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什么是比特币？' -> normalized='什么是比特币？'
+2025-08-14 14:50:43,643 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 14:50:43,643 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:50:43,644 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:50:43,644 - src.services.pipeline_classifier - INFO - Normalized text: 什么是比特币？
+2025-08-14 14:50:43,644 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 14:50:43,803 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.748)
+2025-08-14 14:50:43,803 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 14:50:43,804 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:50:43,809 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:50:43,809 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 14:50:43,809 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.843
+2025-08-14 14:50:43,809 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:50:43,809 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809759Z"}
+2025-08-14 14:50:43,809 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809937Z"}
+2025-08-14 14:50:43,810 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809994Z"}
+2025-08-14 14:50:43,810 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.810040Z"}
+2025-08-14 14:50:43,810 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.810078Z"}
+2025-08-14 14:50:46,506 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000017391D26A50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:46.506023Z"}
+2025-08-14 14:50:46,506 - src.services.question_handler - INFO - Input message: 什麼是比特幣？... (has Chinese: True)
+2025-08-14 14:50:46,507 - src.services.pipeline_classifier - INFO - Starting classification for text: 什麼是比特幣？
+2025-08-14 14:50:46,508 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+2025-08-14 14:50:46,508 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什麼是比特幣？' -> normalized='什麼是比特幣？'
+2025-08-14 14:50:46,509 - src.services.pipeline_classifier - INFO - Detected language: zh-hant
+2025-08-14 14:50:46,509 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:50:46,509 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:50:46,509 - src.services.pipeline_classifier - INFO - Normalized text: 什麼是比特幣？
+2025-08-14 14:50:46,509 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+2025-08-14 14:50:46,516 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.985)
+2025-08-14 14:50:46,516 - src.services.pipeline_classifier - INFO - Response language determined: zh-hant (preference: traditional_chinese)
+2025-08-14 14:50:46,516 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:50:46,521 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:50:46,522 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.909
+2025-08-14 14:50:46,522 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 14:50:46,522 - src.services.standard_answers - INFO - Question 26: Using traditional_chinese for traditional_chinese request
+2025-08-14 14:50:46,522 - src.services.question_handler - INFO - Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+2025-08-14 14:50:46,522 - src.services.question_handler - INFO - Using language: traditional_chinese, Found answer: True
+2025-08-14 14:50:46,522 - src.services.question_handler - INFO - Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+2025-08-14 14:50:46,522 - src.services.question_handler - WARNING - Detected potential encoding corruption in: What is Bitcoin?
+2025-08-14 14:50:46,522 - src.services.question_handler - INFO - Input message: What is Bitcoin?... (has Chinese: False)
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 14:50:46,522 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 14:50:46,530 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 14:50:46,530 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 14:50:46,530 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 14:50:46,531 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 14:50:46,531 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:50:46,531 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531155Z"}
+2025-08-14 14:50:46,531 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531261Z"}
+2025-08-14 14:50:46,531 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531331Z"}
+2025-08-14 14:50:46,531 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531393Z"}
+2025-08-14 14:50:46,531 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531448Z"}
+2025-08-14 14:50:48,800 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000173A1D98B90>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:48.800140Z"}
+2025-08-14 14:50:48,800 - src.services.question_handler - INFO - Input message: 如何购买以太坊？... (has Chinese: True)
+2025-08-14 14:50:48,801 - src.services.pipeline_classifier - INFO - Starting classification for text: 如何购买以太坊？
+2025-08-14 14:50:48,802 - src.services.pipeline_classifier - INFO - Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+2025-08-14 14:50:48,802 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='如何购买以太坊？' -> normalized='如何购买以太坊？'
+2025-08-14 14:50:48,803 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 14:50:48,803 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:50:48,803 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:50:48,803 - src.services.pipeline_classifier - INFO - Normalized text: 如何购买以太坊？
+2025-08-14 14:50:48,804 - src.services.pipeline_classifier - INFO - Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+2025-08-14 14:50:48,816 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 14:50:48,816 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 14:50:48,816 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:50:48,825 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:50:48,825 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 14:50:48,825 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.748
+2025-08-14 14:50:48,825 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:50:48,826 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826062Z"}
+2025-08-14 14:50:48,826 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826173Z"}
+2025-08-14 14:50:48,826 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826244Z"}
+2025-08-14 14:50:48,826 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826300Z"}
+2025-08-14 14:50:48,826 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826355Z"}
+2025-08-14 14:50:51,097 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000173A1D99590>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:51.097426Z"}
+2025-08-14 14:50:51,097 - src.services.question_handler - INFO - Input message: 如何購買以太坊？... (has Chinese: True)
+2025-08-14 14:50:51,098 - src.services.pipeline_classifier - INFO - Starting classification for text: 如何購買以太坊？
+2025-08-14 14:50:51,099 - src.services.pipeline_classifier - INFO - Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+2025-08-14 14:50:51,099 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='如何購買以太坊？' -> normalized='如何購買以太坊？'
+2025-08-14 14:50:51,100 - src.services.pipeline_classifier - INFO - Detected language: zh-hant
+2025-08-14 14:50:51,100 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 14:50:51,100 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 14:50:51,100 - src.services.pipeline_classifier - INFO - Normalized text: 如何購買以太坊？
+2025-08-14 14:50:51,101 - src.services.pipeline_classifier - INFO - Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+2025-08-14 14:50:51,112 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 14:50:51,112 - src.services.pipeline_classifier - INFO - Response language determined: zh-hant (preference: traditional_chinese)
+2025-08-14 14:50:51,112 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 14:50:51,123 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 14:50:51,123 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 14:50:51,123 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.958
+2025-08-14 14:50:51,123 - src.services.question_handler - INFO - Processing with RAG retrieval system
+2025-08-14 14:50:51,123 - src.rag.core - INFO - {"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123761Z"}
+2025-08-14 14:50:51,123 - src.rag.core - INFO - {"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123871Z"}
+2025-08-14 14:50:51,123 - src.rag.core - INFO - {"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123940Z"}
+2025-08-14 14:50:51,124 - src.rag.core - INFO - {"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.124007Z"}
+2025-08-14 14:50:51,124 - src.rag.core - INFO - {"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.124065Z"}
+2025-08-14 14:50:53,387 - src.rag.llm - ERROR - {"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000017391D336F0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:53.387205Z"}
+2025-08-14 16:38:36,592 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:38:36.592347Z"}
+2025-08-14 16:38:36,604 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 16:38:36,872 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 16:38:37,553 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 16:38:37,553 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 16:38:37,659 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 16:38:38,241 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 16:38:38,242 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 16:38:38,242 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 16:38:38,242 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 16:38:38,244 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 16:38:38,245 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 16:38:38,245 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 16:38:38,246 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 16:57:27,845 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:57:27.845364Z"}
+2025-08-14 16:57:27,857 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 16:57:28,119 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 16:57:28,770 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 16:57:28,770 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 16:57:28,863 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 16:57:29,444 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 16:57:29,445 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 16:57:29,445 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 16:57:29,445 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 16:57:29,447 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 16:57:29,447 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 16:57:29,447 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 16:57:29,449 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 16:57:29,449 - src.services.pipeline_classifier - INFO - Starting classification for text: What are your operating hours?
+2025-08-14 16:57:29,449 - src.services.pipeline_classifier - INFO - Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 16:57:29,450 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,450 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,450 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,450 - src.services.pipeline_classifier - INFO - Normalized text: What are your operating hours?
+2025-08-14 16:57:29,450 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 16:57:29,598 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 16:57:29,598 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,598 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,604 - src.services.question_handler - INFO - Input message: What are your operating hours?... (has Chinese: False)
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Starting classification for text: What are your operating hours?
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Normalized text: What are your operating hours?
+2025-08-14 16:57:29,604 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 16:57:29,610 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 16:57:29,610 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,610 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,615 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,615 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.999
+2025-08-14 16:57:29,615 - src.services.question_handler - INFO - Question type: QuestionType.SET_A
+2025-08-14 16:57:29,615 - src.services.question_handler - INFO - Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=0.999
+2025-08-14 16:57:29,615 - src.services.standard_answers - INFO - Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,615 - src.services.standard_answers - INFO - Question 11: Using english for english request
+2025-08-14 16:57:29,615 - src.services.question_handler - INFO - Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,615 - src.services.question_handler - INFO - Using language: english, Found answer: True
+2025-08-14 16:57:29,615 - src.services.question_handler - INFO - Returning standard answer for question 11 in language english (variant: en)
+2025-08-14 16:57:29,615 - src.services.pipeline_classifier - INFO - Starting classification for text: 请问你们的营业时间？
+2025-08-14 16:57:29,617 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 16:57:29,618 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='请问你们的营业时间？' -> normalized='请问你们的营业时间？'
+2025-08-14 16:57:29,618 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 16:57:29,618 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,618 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 16:57:29,618 - src.services.pipeline_classifier - INFO - Normalized text: 请问你们的营业时间？
+2025-08-14 16:57:29,619 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 16:57:29,624 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 16:57:29,624 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 16:57:29,624 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,633 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,633 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 请问你们的营业时间？...
+2025-08-14 16:57:29,635 - src.services.question_handler - INFO - Input message: 请问你们的营业时间？... (has Chinese: True)
+2025-08-14 16:57:29,637 - src.services.pipeline_classifier - INFO - Starting classification for text: 请问你们的营业时间？
+2025-08-14 16:57:29,638 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 16:57:29,638 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='请问你们的营业时间？' -> normalized='请问你们的营业时间？'
+2025-08-14 16:57:29,639 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 16:57:29,639 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,639 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 16:57:29,639 - src.services.pipeline_classifier - INFO - Normalized text: 请问你们的营业时间？
+2025-08-14 16:57:29,639 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 16:57:29,645 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 16:57:29,645 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 16:57:29,645 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,650 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,650 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.999
+2025-08-14 16:57:29,650 - src.services.question_handler - INFO - Question type: QuestionType.SET_A
+2025-08-14 16:57:29,650 - src.services.question_handler - INFO - Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=1.000
+2025-08-14 16:57:29,650 - src.services.standard_answers - INFO - Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,650 - src.services.standard_answers - INFO - Question 11: Using simplified_chinese for simplified_chinese request
+2025-08-14 16:57:29,650 - src.services.question_handler - INFO - Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+2025-08-14 16:57:29,650 - src.services.question_handler - INFO - Using language: simplified_chinese, Found answer: True
+2025-08-14 16:57:29,650 - src.services.question_handler - INFO - Returning standard answer for question 11 in language simplified_chinese (variant: zh-hans)
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Starting classification for text: What is today's USDT rate?
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Normalized text: What is today's USDT rate?
+2025-08-14 16:57:29,651 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 16:57:29,656 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 16:57:29,656 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,656 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,661 - src.services.question_handler - INFO - Input message: What is today's USDT rate?... (has Chinese: False)
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Starting classification for text: What is today's USDT rate?
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Normalized text: What is today's USDT rate?
+2025-08-14 16:57:29,661 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 16:57:29,667 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 16:57:29,667 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,667 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,680 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,680 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.999
+2025-08-14 16:57:29,680 - src.services.question_handler - INFO - Question type: QuestionType.SET_B
+2025-08-14 16:57:29,680 - src.services.question_handler - INFO - Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+2025-08-14 16:57:29,680 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,680 - src.services.standard_answers - INFO - Question 26: Using english for english request
+2025-08-14 16:57:29,680 - src.services.question_handler - INFO - Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,680 - src.services.question_handler - INFO - Using language: english, Found answer: True
+2025-08-14 16:57:29,681 - src.services.question_handler - INFO - Returning standard answer for question 26 in language english (variant: en)
+2025-08-14 16:57:29,681 - src.services.pipeline_classifier - INFO - Starting classification for text: 今日USDT汇率多少？
+2025-08-14 16:57:29,682 - src.services.pipeline_classifier - INFO - Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 16:57:29,691 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='今日USDT汇率多少？' -> normalized='今日USDT汇率多少？'
+2025-08-14 16:57:29,692 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 16:57:29,692 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 16:57:29,692 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 16:57:29,692 - src.services.pipeline_classifier - INFO - Normalized text: 今日USDT汇率多少？
+2025-08-14 16:57:29,693 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 16:57:29,701 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 16:57:29,701 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 16:57:29,701 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,708 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,708 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 今日USDT汇率多少？...
+2025-08-14 16:57:29,710 - src.services.question_handler - INFO - Input message: 今日USDT汇率多少？... (has Chinese: True)
+2025-08-14 16:57:29,710 - src.services.pipeline_classifier - INFO - Starting classification for text: 今日USDT汇率多少？
+2025-08-14 16:57:29,711 - src.services.pipeline_classifier - INFO - Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 16:57:29,711 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='今日USDT汇率多少？' -> normalized='今日USDT汇率多少？'
+2025-08-14 16:57:29,712 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 16:57:29,712 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 16:57:29,712 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 16:57:29,712 - src.services.pipeline_classifier - INFO - Normalized text: 今日USDT汇率多少？
+2025-08-14 16:57:29,713 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 16:57:29,723 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 16:57:29,723 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 16:57:29,723 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.999
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Question type: QuestionType.SET_B
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+2025-08-14 16:57:29,737 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,737 - src.services.standard_answers - INFO - Question 26: Using simplified_chinese for simplified_chinese request
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Using language: simplified_chinese, Found answer: True
+2025-08-14 16:57:29,737 - src.services.question_handler - INFO - Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Starting classification for text: What's the weather today?
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Normalized text: What's the weather today?
+2025-08-14 16:57:29,737 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 16:57:29,749 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.610)
+2025-08-14 16:57:29,749 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,749 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,758 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,758 - src.services.question_handler - INFO - Input message: What's the weather today?... (has Chinese: False)
+2025-08-14 16:57:29,758 - src.services.pipeline_classifier - INFO - Starting classification for text: What's the weather today?
+2025-08-14 16:57:29,758 - src.services.pipeline_classifier - INFO - Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 16:57:29,759 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,759 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,759 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,759 - src.services.pipeline_classifier - INFO - Normalized text: What's the weather today?
+2025-08-14 16:57:29,759 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 16:57:29,765 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.610)
+2025-08-14 16:57:29,765 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,765 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 16:57:29,770 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.701
+2025-08-14 16:57:29,770 - src.services.question_handler - INFO - Question type: QuestionType.SET_B
+2025-08-14 16:57:29,770 - src.services.question_handler - INFO - Handling QuestionType.SET_B with BERT B classification: question_id=29, confidence=0.792
+2025-08-14 16:57:29,770 - src.services.standard_answers - INFO - Question 29 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,770 - src.services.standard_answers - INFO - Question 29: Using english for english request
+2025-08-14 16:57:29,770 - src.services.question_handler - INFO - Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 16:57:29,770 - src.services.question_handler - INFO - Using language: english, Found answer: True
+2025-08-14 16:57:29,770 - src.services.question_handler - INFO - Returning standard answer for question 29 in language english (variant: en)
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 16:57:29,770 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 16:57:29,776 - src.services.question_handler - INFO - Input message: What is Bitcoin?... (has Chinese: False)
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 16:57:29,776 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 16:57:29,781 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 16:57:29,781 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 16:57:29,781 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 16:57:29,781 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 16:57:29,781 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 16:57:29,781 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:01:45,353 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T09:01:45.353332Z"}
+2025-08-14 17:01:45,366 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 17:01:45,634 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 17:01:46,271 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 17:01:46,271 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 17:01:46,376 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 17:01:46,952 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 17:01:46,953 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 17:01:46,953 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 17:01:46,953 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 17:01:46,955 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 17:01:46,956 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 17:01:46,956 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 17:01:46,957 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 17:01:46,958 - src.services.pipeline_classifier - INFO - Starting classification for text: What are your operating hours?
+2025-08-14 17:01:46,958 - src.services.pipeline_classifier - INFO - Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 17:01:46,958 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:46,958 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:46,958 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:46,959 - src.services.pipeline_classifier - INFO - Normalized text: What are your operating hours?
+2025-08-14 17:01:46,959 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 17:01:47,102 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 17:01:47,102 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,102 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,108 - src.services.question_handler - INFO - Input message: What are your operating hours?... (has Chinese: False)
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Starting classification for text: What are your operating hours?
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Normalized text: What are your operating hours?
+2025-08-14 17:01:47,108 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+2025-08-14 17:01:47,113 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 17:01:47,113 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,113 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,118 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,118 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.999
+2025-08-14 17:01:47,118 - src.services.question_handler - INFO - Question type: QuestionType.SET_A
+2025-08-14 17:01:47,118 - src.services.question_handler - INFO - Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=0.999
+2025-08-14 17:01:47,118 - src.services.standard_answers - INFO - Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,118 - src.services.standard_answers - INFO - Question 11: Using english for english request
+2025-08-14 17:01:47,118 - src.services.question_handler - INFO - Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,118 - src.services.question_handler - INFO - Using language: english, Found answer: True
+2025-08-14 17:01:47,118 - src.services.question_handler - INFO - Returning standard answer for question 11 in language english (variant: en)
+2025-08-14 17:01:47,118 - src.services.pipeline_classifier - INFO - Starting classification for text: 请问你们的营业时间？
+2025-08-14 17:01:47,120 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 17:01:47,120 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='请问你们的营业时间？' -> normalized='请问你们的营业时间？'
+2025-08-14 17:01:47,121 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:01:47,121 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,121 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:01:47,121 - src.services.pipeline_classifier - INFO - Normalized text: 请问你们的营业时间？
+2025-08-14 17:01:47,122 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 17:01:47,127 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 17:01:47,127 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:01:47,127 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,131 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,131 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 请问你们的营业时间？...
+2025-08-14 17:01:47,133 - src.services.question_handler - INFO - Input message: 请问你们的营业时间？... (has Chinese: True)
+2025-08-14 17:01:47,134 - src.services.pipeline_classifier - INFO - Starting classification for text: 请问你们的营业时间？
+2025-08-14 17:01:47,135 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 17:01:47,135 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='请问你们的营业时间？' -> normalized='请问你们的营业时间？'
+2025-08-14 17:01:47,136 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:01:47,136 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,136 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:01:47,136 - src.services.pipeline_classifier - INFO - Normalized text: 请问你们的营业时间？
+2025-08-14 17:01:47,136 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+2025-08-14 17:01:47,151 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.998)
+2025-08-14 17:01:47,152 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:01:47,152 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,157 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,157 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.999
+2025-08-14 17:01:47,157 - src.services.question_handler - INFO - Question type: QuestionType.SET_A
+2025-08-14 17:01:47,157 - src.services.question_handler - INFO - Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=1.000
+2025-08-14 17:01:47,157 - src.services.standard_answers - INFO - Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,157 - src.services.standard_answers - INFO - Question 11: Using simplified_chinese for simplified_chinese request
+2025-08-14 17:01:47,157 - src.services.question_handler - INFO - Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+2025-08-14 17:01:47,157 - src.services.question_handler - INFO - Using language: simplified_chinese, Found answer: True
+2025-08-14 17:01:47,157 - src.services.question_handler - INFO - Returning standard answer for question 11 in language simplified_chinese (variant: zh-hans)
+2025-08-14 17:01:47,157 - src.services.pipeline_classifier - INFO - Starting classification for text: What is today's USDT rate?
+2025-08-14 17:01:47,158 - src.services.pipeline_classifier - INFO - Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 17:01:47,158 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,158 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,158 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,158 - src.services.pipeline_classifier - INFO - Normalized text: What is today's USDT rate?
+2025-08-14 17:01:47,158 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 17:01:47,163 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 17:01:47,163 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,163 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,168 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,169 - src.services.question_handler - INFO - Input message: What is today's USDT rate?... (has Chinese: False)
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Starting classification for text: What is today's USDT rate?
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Normalized text: What is today's USDT rate?
+2025-08-14 17:01:47,169 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+2025-08-14 17:01:47,181 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 17:01:47,181 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,181 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,186 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,186 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.999
+2025-08-14 17:01:47,186 - src.services.question_handler - INFO - Question type: QuestionType.SET_B
+2025-08-14 17:01:47,186 - src.services.question_handler - INFO - Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+2025-08-14 17:01:47,186 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,187 - src.services.standard_answers - INFO - Question 26: Using english for english request
+2025-08-14 17:01:47,187 - src.services.question_handler - INFO - Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,187 - src.services.question_handler - INFO - Using language: english, Found answer: True
+2025-08-14 17:01:47,187 - src.services.question_handler - INFO - Returning standard answer for question 26 in language english (variant: en)
+2025-08-14 17:01:47,187 - src.services.pipeline_classifier - INFO - Starting classification for text: 今日USDT汇率多少？
+2025-08-14 17:01:47,188 - src.services.pipeline_classifier - INFO - Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 17:01:47,197 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='今日USDT汇率多少？' -> normalized='今日USDT汇率多少？'
+2025-08-14 17:01:47,198 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:01:47,198 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:01:47,198 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:01:47,198 - src.services.pipeline_classifier - INFO - Normalized text: 今日USDT汇率多少？
+2025-08-14 17:01:47,198 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 17:01:47,204 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 17:01:47,204 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:01:47,204 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,211 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,211 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 今日USDT汇率多少？...
+2025-08-14 17:01:47,213 - src.services.question_handler - INFO - Input message: 今日USDT汇率多少？... (has Chinese: True)
+2025-08-14 17:01:47,213 - src.services.pipeline_classifier - INFO - Starting classification for text: 今日USDT汇率多少？
+2025-08-14 17:01:47,215 - src.services.pipeline_classifier - INFO - Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 17:01:47,215 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='今日USDT汇率多少？' -> normalized='今日USDT汇率多少？'
+2025-08-14 17:01:47,216 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:01:47,216 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:01:47,216 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:01:47,216 - src.services.pipeline_classifier - INFO - Normalized text: 今日USDT汇率多少？
+2025-08-14 17:01:47,217 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+2025-08-14 17:01:47,224 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.998)
+2025-08-14 17:01:47,224 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:01:47,224 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,229 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.999
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Question type: QuestionType.SET_B
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+2025-08-14 17:01:47,230 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,230 - src.services.standard_answers - INFO - Question 26: Using simplified_chinese for simplified_chinese request
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Using language: simplified_chinese, Found answer: True
+2025-08-14 17:01:47,230 - src.services.question_handler - INFO - Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Starting classification for text: What's the weather today?
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Normalized text: What's the weather today?
+2025-08-14 17:01:47,230 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 17:01:47,235 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.610)
+2025-08-14 17:01:47,235 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,235 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,241 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,242 - src.services.question_handler - INFO - Input message: What's the weather today?... (has Chinese: False)
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Starting classification for text: What's the weather today?
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Normalized text: What's the weather today?
+2025-08-14 17:01:47,242 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+2025-08-14 17:01:47,248 - src.services.pipeline_classifier - INFO - 4-class result: trading_service (confidence: 0.610)
+2025-08-14 17:01:47,248 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,248 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:01:47,257 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:01:47,257 - src.services.question_handler - INFO - Pipeline classification: standard_answer, confidence: 0.701
+2025-08-14 17:01:47,257 - src.services.question_handler - INFO - Question type: QuestionType.SET_B
+2025-08-14 17:01:47,257 - src.services.question_handler - INFO - Handling QuestionType.SET_B with BERT B classification: question_id=29, confidence=0.792
+2025-08-14 17:01:47,257 - src.services.standard_answers - INFO - Question 29 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,258 - src.services.standard_answers - INFO - Question 29: Using english for english request
+2025-08-14 17:01:47,258 - src.services.question_handler - INFO - Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:01:47,258 - src.services.question_handler - INFO - Using language: english, Found answer: True
+2025-08-14 17:01:47,258 - src.services.question_handler - INFO - Returning standard answer for question 29 in language english (variant: en)
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 17:01:47,258 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:01:47,263 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:01:47,264 - src.services.question_handler - INFO - Input message: What is Bitcoin?... (has Chinese: False)
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 17:01:47,264 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:01:47,269 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:01:47,269 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:01:47,269 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:01:47,269 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:01:47,269 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:01:47,269 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:14:03,447 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T09:14:03.447371Z"}
+2025-08-14 17:14:03,472 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 17:14:04,074 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 17:14:05,271 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 17:14:05,272 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 17:14:05,539 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 17:14:06,615 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 17:14:06,618 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 17:14:06,618 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 17:14:06,618 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 17:14:06,626 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 17:14:06,627 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 17:14:06,627 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 17:14:06,629 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 17:14:06,646 - src.services.pipeline_classifier - INFO - Starting classification for text: 什么是比特币？
+2025-08-14 17:14:06,648 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:14:06,649 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什么是比特币？' -> normalized='什么是比特币？'
+2025-08-14 17:14:06,650 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:14:06,650 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:14:06,650 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:14:06,650 - src.services.pipeline_classifier - INFO - Normalized text: 什么是比特币？
+2025-08-14 17:14:06,651 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:14:06,985 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.748)
+2025-08-14 17:14:06,986 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:14:06,986 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:14:06,998 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:14:06,999 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 什么是比特币？...
+2025-08-14 17:14:07,001 - src.services.question_handler - INFO - Input message: 什么是比特币？... (has Chinese: True)
+2025-08-14 17:14:07,003 - src.services.pipeline_classifier - INFO - Starting classification for text: 什么是比特币？
+2025-08-14 17:14:07,004 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:14:07,004 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什么是比特币？' -> normalized='什么是比特币？'
+2025-08-14 17:14:07,006 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:14:07,006 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:14:07,006 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:14:07,006 - src.services.pipeline_classifier - INFO - Normalized text: 什么是比特币？
+2025-08-14 17:14:07,007 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:14:07,017 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.748)
+2025-08-14 17:14:07,017 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:14:07,017 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:14:07,024 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.843
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Question type: QuestionType.SET_A
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Handling QuestionType.SET_A with BERT B classification: question_id=26, confidence=0.938
+2025-08-14 17:14:07,025 - src.services.question_handler - WARNING - SET_A question got BERT B class 26, expected 0-25
+2025-08-14 17:14:07,025 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:14:07,025 - src.services.standard_answers - INFO - Question 26: Using simplified_chinese for simplified_chinese request
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Using language: simplified_chinese, Found answer: True
+2025-08-14 17:14:07,025 - src.services.question_handler - INFO - Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+2025-08-14 17:14:07,025 - src.services.pipeline_classifier - INFO - Starting classification for text: 谢谢你的帮助
+2025-08-14 17:14:07,027 - src.services.pipeline_classifier - INFO - Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+2025-08-14 17:14:07,028 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='谢谢你的帮助' -> normalized='谢谢你的帮助。'
+2025-08-14 17:14:07,029 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:14:07,029 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:14:07,029 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:14:07,029 - src.services.pipeline_classifier - INFO - Normalized text: 谢谢你的帮助。
+2025-08-14 17:14:07,030 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+2025-08-14 17:14:07,047 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:14:07,048 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:14:07,048 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:14:07,048 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 谢谢你的帮助...
+2025-08-14 17:14:07,050 - src.services.question_handler - INFO - Input message: 谢谢你的帮助... (has Chinese: True)
+2025-08-14 17:14:07,052 - src.services.pipeline_classifier - INFO - Starting classification for text: 谢谢你的帮助
+2025-08-14 17:14:07,053 - src.services.pipeline_classifier - INFO - Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+2025-08-14 17:14:07,053 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='谢谢你的帮助' -> normalized='谢谢你的帮助。'
+2025-08-14 17:14:07,055 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:14:07,055 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:14:07,055 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:14:07,055 - src.services.pipeline_classifier - INFO - Normalized text: 谢谢你的帮助。
+2025-08-14 17:14:07,056 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+2025-08-14 17:14:07,071 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:14:07,072 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:14:07,072 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:14:07,072 - src.services.question_handler - INFO - Pipeline classification: thank_you, confidence: 0.998
+2025-08-14 17:14:07,072 - src.services.question_handler - INFO - Question type: QuestionType.SET_C
+2025-08-14 17:14:07,073 - src.services.question_handler - INFO - Thank you routing - providing language-appropriate response
+2025-08-14 17:14:07,073 - src.services.pipeline_classifier - INFO - Starting classification for text: DeFi是什么意思？
+2025-08-14 17:14:07,075 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:14:07,075 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='DeFi是什么意思？' -> normalized='DeFi是什么意思？'
+2025-08-14 17:14:07,077 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:14:07,077 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:14:07,077 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:14:07,077 - src.services.pipeline_classifier - INFO - Normalized text: DeFi是什么意思？
+2025-08-14 17:14:07,080 - src.services.pipeline_classifier - INFO - Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:14:07,091 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:14:07,092 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:14:07,092 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:14:07,092 - src.services.question_handler - INFO - Chinese text detected, using normalized version: DeFi是什么意思？...
+2025-08-14 17:14:07,095 - src.services.question_handler - INFO - Input message: DeFi是什么意思？... (has Chinese: True)
+2025-08-14 17:14:07,096 - src.services.pipeline_classifier - INFO - Starting classification for text: DeFi是什么意思？
+2025-08-14 17:14:07,097 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:14:07,097 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='DeFi是什么意思？' -> normalized='DeFi是什么意思？'
+2025-08-14 17:14:07,098 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:14:07,099 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:14:07,099 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:14:07,099 - src.services.pipeline_classifier - INFO - Normalized text: DeFi是什么意思？
+2025-08-14 17:14:07,099 - src.services.pipeline_classifier - INFO - Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:14:07,114 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:14:07,115 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:14:07,115 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:14:07,115 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:14:07,115 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:14:07,115 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:14:07,115 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 17:14:07,115 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:14:07,116 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:14:07,116 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:14:07,116 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:14:07,116 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 17:14:07,116 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:14:07,128 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:14:07,129 - src.services.question_handler - INFO - Input message: What is Bitcoin?... (has Chinese: False)
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 17:14:07,129 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:14:07,142 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:14:07,142 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:14:07,142 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:14:07,142 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:14:07,142 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:14:07,142 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:14:07,142 - src.services.pipeline_classifier - INFO - Starting classification for text: Thank you for your help
+2025-08-14 17:14:07,142 - src.services.pipeline_classifier - INFO - Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:14:07,143 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:14:07,143 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:14:07,143 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:14:07,143 - src.services.pipeline_classifier - INFO - Normalized text: Thank you for your help.
+2025-08-14 17:14:07,143 - src.services.pipeline_classifier - INFO - Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:14:07,152 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:14:07,153 - src.services.question_handler - INFO - Input message: Thank you for your help... (has Chinese: False)
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Starting classification for text: Thank you for your help
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Normalized text: Thank you for your help.
+2025-08-14 17:14:07,153 - src.services.pipeline_classifier - INFO - Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:14:07,167 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:14:07,168 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:14:07,168 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:14:07,168 - src.services.question_handler - INFO - Pipeline classification: thank_you, confidence: 0.998
+2025-08-14 17:14:07,168 - src.services.question_handler - INFO - Question type: QuestionType.SET_C
+2025-08-14 17:14:07,168 - src.services.question_handler - INFO - Thank you routing - providing language-appropriate response
+2025-08-14 17:14:07,168 - src.services.pipeline_classifier - INFO - Starting classification for text: What does DeFi mean?
+2025-08-14 17:14:07,168 - src.services.pipeline_classifier - INFO - Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:14:07,168 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:14:07,168 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:14:07,169 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:14:07,169 - src.services.pipeline_classifier - INFO - Normalized text: What does DeFi mean?
+2025-08-14 17:14:07,169 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:14:07,178 - src.services.question_handler - INFO - Input message: What does DeFi mean?... (has Chinese: False)
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Starting classification for text: What does DeFi mean?
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Normalized text: What does DeFi mean?
+2025-08-14 17:14:07,178 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:14:07,187 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:14:07,188 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:14:07,188 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:14:07,188 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:14:07,188 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:14:07,188 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:45:07,820 - src.services.dynamodb_service - ERROR - {"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T09:45:07.820669Z"}
+2025-08-14 17:45:07,843 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 17:45:08,650 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 17:45:09,320 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 17:45:09,320 - src.services.pipeline_classifier - INFO - Loading BERT_A model (4-class classification)...
+2025-08-14 17:45:09,419 - src.services.pipeline_classifier - INFO - Loading BERT_B model (30-class classification)...
+2025-08-14 17:45:10,009 - src.services.pipeline_classifier - INFO - Models loaded successfully, using device: cuda
+2025-08-14 17:45:10,010 - src.services.standard_answers - INFO - Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+2025-08-14 17:45:10,010 - src.services.standard_answers - INFO - Question 26 english sample: In accordance to the requireme
+2025-08-14 17:45:10,010 - src.services.standard_answers - INFO - Question 26 traditional_chinese sample: 根據穩定幣條例第9條及證劵及期貨條例附表1要求，Crypto
+2025-08-14 17:45:10,012 - src.services.standard_answers - INFO - Question 26 simplified_chinese sample: 根据稳定币条例第9条及证券及期货条例附表1要求，Crypto
+2025-08-14 17:45:10,013 - src.services.standard_answers - INFO - Question 29 english sample: Please hold, our customer serv
+2025-08-14 17:45:10,013 - src.services.standard_answers - INFO - Question 29 traditional_chinese sample: 請稍候，我們的人工客服即將為您服務
+2025-08-14 17:45:10,014 - src.services.standard_answers - INFO - Question 29 simplified_chinese sample: 请稍候，我们的人工客服即将为您服务
+2025-08-14 17:45:10,031 - src.services.pipeline_classifier - INFO - Starting classification for text: 什么是比特币？
+2025-08-14 17:45:10,032 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:45:10,033 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什么是比特币？' -> normalized='什么是比特币？'
+2025-08-14 17:45:10,034 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:45:10,034 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:45:10,034 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:45:10,034 - src.services.pipeline_classifier - INFO - Normalized text: 什么是比特币？
+2025-08-14 17:45:10,035 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:45:10,189 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.748)
+2025-08-14 17:45:10,190 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:45:10,190 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:45:10,195 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:45:10,195 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 什么是比特币？...
+2025-08-14 17:45:10,197 - src.services.question_handler - INFO - Input message: 什么是比特币？... (has Chinese: True)
+2025-08-14 17:45:10,197 - src.services.pipeline_classifier - INFO - Starting classification for text: 什么是比特币？
+2025-08-14 17:45:10,198 - src.services.pipeline_classifier - INFO - Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:45:10,198 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='什么是比特币？' -> normalized='什么是比特币？'
+2025-08-14 17:45:10,199 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:45:10,199 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:45:10,200 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:45:10,200 - src.services.pipeline_classifier - INFO - Normalized text: 什么是比特币？
+2025-08-14 17:45:10,200 - src.services.pipeline_classifier - INFO - Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+2025-08-14 17:45:10,211 - src.services.pipeline_classifier - INFO - 4-class result: general_inquiry (confidence: 0.748)
+2025-08-14 17:45:10,211 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:45:10,211 - src.services.pipeline_classifier - INFO - Calling BERT_B for detailed classification...
+2025-08-14 17:45:10,220 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: standard_answer
+2025-08-14 17:45:10,220 - src.services.question_handler - INFO - Detected Chinese crypto question - routing to RAG
+2025-08-14 17:45:10,221 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.843
+2025-08-14 17:45:10,221 - src.services.question_handler - INFO - Question type: QuestionType.SET_A
+2025-08-14 17:45:10,221 - src.services.question_handler - INFO - Handling QuestionType.SET_A with BERT B classification: question_id=26, confidence=0.938
+2025-08-14 17:45:10,221 - src.services.question_handler - WARNING - SET_A question got BERT B class 26, expected 0-25
+2025-08-14 17:45:10,221 - src.services.standard_answers - INFO - Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+2025-08-14 17:45:10,221 - src.services.standard_answers - INFO - Question 26: Using simplified_chinese for simplified_chinese request
+2025-08-14 17:45:10,221 - src.services.question_handler - INFO - Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+2025-08-14 17:45:10,221 - src.services.question_handler - INFO - Using language: simplified_chinese, Found answer: True
+2025-08-14 17:45:10,221 - src.services.question_handler - INFO - Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+2025-08-14 17:45:10,221 - src.services.pipeline_classifier - INFO - Starting classification for text: 谢谢你的帮助
+2025-08-14 17:45:10,222 - src.services.pipeline_classifier - INFO - Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+2025-08-14 17:45:10,222 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='谢谢你的帮助' -> normalized='谢谢你的帮助。'
+2025-08-14 17:45:10,223 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:45:10,223 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:45:10,223 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:45:10,223 - src.services.pipeline_classifier - INFO - Normalized text: 谢谢你的帮助。
+2025-08-14 17:45:10,224 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+2025-08-14 17:45:10,237 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:45:10,237 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:45:10,237 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:45:10,237 - src.services.question_handler - INFO - Chinese text detected, using normalized version: 谢谢你的帮助...
+2025-08-14 17:45:10,238 - src.services.question_handler - INFO - Input message: 谢谢你的帮助... (has Chinese: True)
+2025-08-14 17:45:10,239 - src.services.pipeline_classifier - INFO - Starting classification for text: 谢谢你的帮助
+2025-08-14 17:45:10,239 - src.services.pipeline_classifier - INFO - Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+2025-08-14 17:45:10,240 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='谢谢你的帮助' -> normalized='谢谢你的帮助。'
+2025-08-14 17:45:10,241 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:45:10,241 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:45:10,241 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:45:10,241 - src.services.pipeline_classifier - INFO - Normalized text: 谢谢你的帮助。
+2025-08-14 17:45:10,242 - src.services.pipeline_classifier - INFO - Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+2025-08-14 17:45:10,248 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:45:10,249 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:45:10,249 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:45:10,249 - src.services.question_handler - INFO - Pipeline classification: thank_you, confidence: 0.998
+2025-08-14 17:45:10,249 - src.services.question_handler - INFO - Question type: QuestionType.SET_C
+2025-08-14 17:45:10,249 - src.services.question_handler - INFO - Thank you routing - providing language-appropriate response
+2025-08-14 17:45:10,249 - src.services.pipeline_classifier - INFO - Starting classification for text: DeFi是什么意思？
+2025-08-14 17:45:10,250 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:45:10,250 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='DeFi是什么意思？' -> normalized='DeFi是什么意思？'
+2025-08-14 17:45:10,251 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:45:10,251 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:45:10,251 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:45:10,251 - src.services.pipeline_classifier - INFO - Normalized text: DeFi是什么意思？
+2025-08-14 17:45:10,252 - src.services.pipeline_classifier - INFO - Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:45:10,264 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:45:10,264 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:45:10,264 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:45:10,265 - src.services.question_handler - INFO - Chinese text detected, using normalized version: DeFi是什么意思？...
+2025-08-14 17:45:10,266 - src.services.question_handler - INFO - Input message: DeFi是什么意思？... (has Chinese: True)
+2025-08-14 17:45:10,267 - src.services.pipeline_classifier - INFO - Starting classification for text: DeFi是什么意思？
+2025-08-14 17:45:10,268 - src.services.pipeline_classifier - INFO - Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:45:10,268 - src.services.pipeline_classifier - INFO - Text normalized for BERT: original='DeFi是什么意思？' -> normalized='DeFi是什么意思？'
+2025-08-14 17:45:10,272 - src.services.pipeline_classifier - INFO - Detected language: zh-hans
+2025-08-14 17:45:10,272 - src.services.pipeline_classifier - INFO - Language confidence: 0.7
+2025-08-14 17:45:10,272 - src.services.pipeline_classifier - INFO - Language code: zh
+2025-08-14 17:45:10,272 - src.services.pipeline_classifier - INFO - Normalized text: DeFi是什么意思？
+2025-08-14 17:45:10,273 - src.services.pipeline_classifier - INFO - Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+2025-08-14 17:45:10,282 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:45:10,282 - src.services.pipeline_classifier - INFO - Response language determined: zh-hans (preference: simplified_chinese)
+2025-08-14 17:45:10,282 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:45:10,282 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:45:10,282 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:45:10,282 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:45:10,282 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 17:45:10,282 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:45:10,283 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:45:10,283 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:45:10,283 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:45:10,283 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 17:45:10,283 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:45:10,290 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:45:10,291 - src.services.question_handler - INFO - Input message: What is Bitcoin?... (has Chinese: False)
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Starting classification for text: What is Bitcoin?
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Normalized text: What is Bitcoin?
+2025-08-14 17:45:10,291 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:45:10,299 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:45:10,299 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:45:10,299 - src.services.question_handler - ERROR - RAG system not available
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Starting classification for text: Thank you for your help
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Normalized text: Thank you for your help.
+2025-08-14 17:45:10,299 - src.services.pipeline_classifier - INFO - Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:45:10,308 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:45:10,309 - src.services.question_handler - INFO - Input message: Thank you for your help... (has Chinese: False)
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Starting classification for text: Thank you for your help
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Normalized text: Thank you for your help.
+2025-08-14 17:45:10,309 - src.services.pipeline_classifier - INFO - Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+2025-08-14 17:45:10,318 - src.services.pipeline_classifier - INFO - 4-class result: unrelated_questions (confidence: 0.998)
+2025-08-14 17:45:10,318 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:45:10,318 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: thank_you
+2025-08-14 17:45:10,318 - src.services.question_handler - INFO - Pipeline classification: thank_you, confidence: 0.998
+2025-08-14 17:45:10,318 - src.services.question_handler - INFO - Question type: QuestionType.SET_C
+2025-08-14 17:45:10,318 - src.services.question_handler - INFO - Thank you routing - providing language-appropriate response
+2025-08-14 17:45:10,318 - src.services.pipeline_classifier - INFO - Starting classification for text: What does DeFi mean?
+2025-08-14 17:45:10,318 - src.services.pipeline_classifier - INFO - Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:45:10,319 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:45:10,319 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:45:10,319 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:45:10,319 - src.services.pipeline_classifier - INFO - Normalized text: What does DeFi mean?
+2025-08-14 17:45:10,319 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:45:10,327 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:45:10,327 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:45:10,327 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:45:10,328 - src.services.question_handler - INFO - Input message: What does DeFi mean?... (has Chinese: False)
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Starting classification for text: What does DeFi mean?
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Detected language: en
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Language confidence: 0.9
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Language code: en
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Normalized text: What does DeFi mean?
+2025-08-14 17:45:10,328 - src.services.pipeline_classifier - INFO - Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+2025-08-14 17:45:10,340 - src.services.pipeline_classifier - INFO - 4-class result: basic_crypto_knowledge (confidence: 0.998)
+2025-08-14 17:45:10,340 - src.services.pipeline_classifier - INFO - Response language determined: en (preference: english)
+2025-08-14 17:45:10,340 - src.services.pipeline_classifier - INFO - Classification completed. Routing decision: rag_retrieval
+2025-08-14 17:45:10,340 - src.services.question_handler - INFO - Pipeline classification: rag_retrieval, confidence: 0.998
+2025-08-14 17:45:10,340 - src.services.question_handler - INFO - Question type: QuestionType.SET_D
+2025-08-14 17:45:10,340 - src.services.question_handler - ERROR - RAG system not available

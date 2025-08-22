@@ -17,7 +17,7 @@ class EmbeddingModel:
     """Wrapper for embedding model."""
     
     def __init__(self, model_name: str = None, device: str = None):
-        self.model_name = model_name or os.getenv("EMBEDDING_MODEL", "BAAI/bge-large-en-v1.5")
+        self.model_name = model_name or os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
         self.device = device or os.getenv("EMBEDDING_DEVICE", "cpu")
         self.model = None
         self._load_model()
@@ -74,24 +74,14 @@ class VectorStore:
             # Set telemetry environment variable before importing/using ChromaDB
             os.environ["ANONYMIZED_TELEMETRY"] = os.getenv("ANONYMIZED_TELEMETRY", "false")
             
-            if os.getenv("CHROMA_USE_LOCAL", "false").lower() == "true":
-                # Use local file-based storage (SIMPLIFIED)
-                persist_dir = os.getenv("CHROMA_PERSIST_DIR", "./data/chroma_db")
-                Path(persist_dir).mkdir(parents=True, exist_ok=True)
-                
-                self.client = chromadb.PersistentClient(
-                    path=persist_dir
-                )
-                print(f"Using local ChromaDB at: {persist_dir}")
-            else:
-                # Use HTTP client for containerized setup (DISABLED for testing)
-                chroma_host = os.getenv("CHROMA_HOST", "chromadb")
-                chroma_port = int(os.getenv("CHROMA_PORT", "8000"))
-                self.client = chromadb.HttpClient(
-                    host=chroma_host,
-                    port=chroma_port
-                )
-                print(f"Using HTTP ChromaDB at: {chroma_host}:{chroma_port}")
+            # 在本地开发时使用本地持久化存储
+            persist_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'chroma_db')
+            Path(persist_dir).mkdir(parents=True, exist_ok=True)
+            
+            self.client = chromadb.PersistentClient(
+                path=persist_dir
+            )
+            print(f"Using local ChromaDB at: {persist_dir}")
             
             # Get or create collection
             collection_name = os.getenv("CHROMA_COLLECTION_NAME", "crypto_knowledge")

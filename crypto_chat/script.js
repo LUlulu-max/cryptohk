@@ -133,8 +133,8 @@ class CryptoChatApp {
                 body: JSON.stringify({
                     message: message,
                     user_id: "default_user",
+                    conversation_id: this.conversationId,
                     context: {
-                        conversation_id: this.conversationId,
                         include_sources: true
                     }
                 })
@@ -146,8 +146,14 @@ class CryptoChatApp {
 
             const data = await response.json();
             
-            // Add bot response to chat (supports optional image)
-            this.addMessage(data.response, 'bot', data.sources, data.image_url || null);
+            // Add bot response to chat (supports optional image and confidence)
+            this.addMessage(
+                data.response, 
+                'bot', 
+                data.sources, 
+                data.image_url || null, 
+                data.classification?.confidence || null
+            );
             
             // Store message history with reformulated query if available
             this.messageHistory.push({
@@ -156,7 +162,9 @@ class CryptoChatApp {
                 timestamp: new Date().toISOString(),
                 sources: data.sources,
                 reformulated_query: data.reformulated_query || null,
-                image_url: data.image_url || null
+                image_url: data.image_url || null,
+                confidence: data.confidence || null,
+                classification: data.classification || null
             });
 
             // Show reformulated query in console for debugging
@@ -179,7 +187,7 @@ class CryptoChatApp {
         }
     }
 
-    addMessage(text, sender, sources = null, imageUrl = null) {
+    addMessage(text, sender, sources = null, imageUrl = null, confidence = null) {
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${sender}-message`;
 
@@ -210,6 +218,24 @@ class CryptoChatApp {
             img.className = 'chat-image';
             img.addEventListener('click', () => window.open(resolvedUrl, '_blank'));
             content.appendChild(img);
+        }
+
+        // Add confidence indicator for bot messages
+        if (sender === 'bot' && confidence !== null && confidence !== undefined) {
+            const confidenceDiv = document.createElement('div');
+            confidenceDiv.className = 'message-confidence';
+            
+            const confidenceLevel = this.getConfidenceLevel(confidence);
+            const confidenceIcon = this.getConfidenceIcon(confidenceLevel);
+            const confidenceText = this.getConfidenceText(confidenceLevel);
+            
+            confidenceDiv.innerHTML = `
+                <span class="confidence-indicator ${confidenceLevel}">
+                    ${confidenceIcon} ${confidenceText} (${(confidence * 100).toFixed(0)}%)
+                </span>
+            `;
+            
+            content.appendChild(confidenceDiv);
         }
 
         content.appendChild(messageTime);
@@ -314,6 +340,33 @@ class CryptoChatApp {
         }
     }
 
+    getConfidenceLevel(confidence) {
+        if (confidence >= 0.8) return 'high';
+        if (confidence >= 0.6) return 'medium';
+        if (confidence >= 0.3) return 'low';
+        return 'very-low';
+    }
+
+    getConfidenceIcon(level) {
+        switch (level) {
+            case 'high': return '🟢';
+            case 'medium': return '🟡';
+            case 'low': return '🟠';
+            case 'very-low': return '🔴';
+            default: return '⚪';
+        }
+    }
+
+    getConfidenceText(level) {
+        switch (level) {
+            case 'high': return 'High Confidence';
+            case 'medium': return 'Medium Confidence';
+            case 'low': return 'Low Confidence';
+            case 'very-low': return 'Very Low Confidence';
+            default: return 'Unknown';
+        }
+    }
+
     saveSettings() {
         const settings = {
             apiBaseUrl: this.apiBaseUrl,
@@ -364,6 +417,58 @@ sourcesStyle.textContent = `
     .message-sources li {
         margin-bottom: 3px;
         color: #888;
+    }
+
+    .message-confidence {
+        margin-top: 6px;
+        font-size: 0.75rem;
+    }
+
+    .confidence-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 0.7rem;
+    }
+
+    .confidence-indicator.high {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .confidence-indicator.medium {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+    }
+
+    .confidence-indicator.low {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f1b0b7;
+    }
+
+    .confidence-indicator.very-low {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f1b0b7;
+    }
+
+    .message-confidence {
+        margin-top: 4px;
+    }
+
+    .bot-message .message-confidence {
+        opacity: 0.8;
+        transition: opacity 0.2s ease;
+    }
+
+    .bot-message:hover .message-confidence {
+        opacity: 1;
     }
 `;
 document.head.appendChild(sourcesStyle);

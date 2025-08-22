@@ -1,0 +1,156 @@
+{
+  "timestamp": "2025-08-19T18:45:22.603279",
+  "total_tests": 5,
+  "correct_predictions": 0,
+  "accuracy": 0.0,
+  "results": [
+    {
+      "test_case": {
+        "message": "如何进行比特币交易？",
+        "expected_type": "trading_service",
+        "description": "交易服务问题"
+      },
+      "predicted_type": "1",
+      "confidence": 0.9296739995479584,
+      "is_correct": false,
+      "response_data": {
+        "response": "您好！感谢您的查询。若交易金额超过港币10万元，为确保交易顺利进行，建议您提前预约。您可通过WhatsApp（+852 5308 6000）联系我们的客户服务团队进行预约。为符合香港执法部门的KYC及AML法规要求，除币安 (Binance) 交易所外，出售加密货币均需提供有效身份证或护照 (正本或清晰副本)。感谢您的配合与理解。",
+        "sources": [
+          "Standard Answer #16"
+        ],
+        "confidence": 0.8613939881324768,
+        "timestamp": "2025-08-19T10:45:22.270098",
+        "user_id": "default_user",
+        "conversation_id": "health_check_1",
+        "reformulated_query": null,
+        "classification": {
+          "question_type": "1",
+          "confidence": 0.9296739995479584,
+          "bert_a_label": "general_inquiry",
+          "bert_b_label": "crypto_transaction_inquiry",
+          "bert_b_confidence": 0.8613939881324768
+        },
+        "response_type": "standard",
+        "image_url": null
+      }
+    },
+    {
+      "test_case": {
+        "message": "什么是比特币？",
+        "expected_type": "basic_crypto_knowledge",
+        "description": "基础加密货币知识"
+      },
+      "predicted_type": "1",
+      "confidence": 0.8746363520622253,
+      "is_correct": false,
+      "response_data": {
+        "response": "根据稳定币条例第9条及证券及期货条例附表1要求，Crypto HK香港加密资产即日起停止提供稳定币要约及报价。然而，阁下仍可向本公司提出要约购买稳定币。如阁下希望了解价格，可向以下权威网站了解或咨询财务顾问。\nOTC Rate : https://otcrate.com \nCoinmarketcap : https://coinmarketcap.com/ \nCoinGecko : https://www.coingecko.com/",
+        "sources": [
+          "Standard Answer #26"
+        ],
+        "confidence": 0.8870749473571777,
+        "timestamp": "2025-08-19T10:45:22.355436",
+        "user_id": "default_user",
+        "conversation_id": "health_check_2",
+        "reformulated_query": null,
+        "classification": {
+          "question_type": "1",
+          "confidence": 0.8746363520622253,
+          "bert_a_label": "general_inquiry",
+          "bert_b_label": "rate_inquiry",
+          "bert_b_confidence": 0.8870749473571777
+        },
+        "response_type": "standard",
+        "image_url": null
+      }
+    },
+    {
+      "test_case": {
+        "message": "你好，请介绍一下你的功能",
+        "expected_type": "general_inquiry",
+        "description": "一般询问"
+      },
+      "predicted_type": "1",
+      "confidence": 0.7341053932905197,
+      "is_correct": false,
+      "response_data": {
+        "response": "香港加密资产交易流程\n\n购买货币\n1. 支付现金并扫描地址：支付现金并扫描钱包地址二维码以转移货币。\n2. 获得货币：支付验证后，货币将转入您的钱包。\n\n卖出货币\n1. 预约：通过WhatsApp或Telegram预约您希望出售的金额（以美元/人民币或港币超过100,000港元），100,000港元以下交易则无需预约。\n2. 发送货币并提供身份证明：对于非指定交易所的用户，将货币发送到指定的钱包地址并提供您的身份证明以进行验证。\n3. 获得现金：货币验证后，领取您的现金。",
+        "sources": [
+          "Standard Answer #20"
+        ],
+        "confidence": 0.472249299287796,
+        "timestamp": "2025-08-19T10:45:22.441455",
+        "user_id": "default_user",
+        "conversation_id": "health_check_3",
+        "reformulated_query": null,
+        "classification": {
+          "question_type": "1",
+          "confidence": 0.7341053932905197,
+          "bert_a_label": "general_inquiry",
+          "bert_b_label": "trading_process",
+          "bert_b_confidence": 0.472249299287796
+        },
+        "response_type": "standard",
+        "image_url": null
+      }
+    },
+    {
+      "test_case": {
+        "message": "今天天气怎么样？",
+        "expected_type": "unrelated_questions",
+        "description": "不相关问题"
+      },
+      "predicted_type": "3",
+      "confidence": 0.9980000853538513,
+      "is_correct": false,
+      "response_data": {
+        "response": "感谢您的咨询。",
+        "sources": [],
+        "confidence": 0.9980000853538513,
+        "timestamp": "2025-08-19T10:45:22.492506",
+        "user_id": "default_user",
+        "conversation_id": "health_check_4",
+        "reformulated_query": null,
+        "classification": {
+          "question_type": "3",
+          "confidence": 0.9980000853538513,
+          "bert_a_label": "unrelated_questions",
+          "bert_b_label": null,
+          "bert_b_confidence": null
+        },
+        "response_type": "thank_you",
+        "image_url": null
+      }
+    },
+    {
+      "test_case": {
+        "message": "如何购买以太坊？",
+        "expected_type": "trading_service",
+        "description": "以太坊交易问题"
+      },
+      "predicted_type": "1",
+      "confidence": 0.7719624936580658,
+      "is_correct": false,
+      "response_data": {
+        "response": "Crypto HK 香港加密资产\n\n📍Central Trading & Education Centre 中环交易中心及教育中心\nUnit 13, 15/F, 9 Queen’s Rd, Central, Hong Kong (MTR Exit G)\n中环皇后大道中9号15楼13室 (港铁站G出口穿过置地广场)\nMon-Fri 一至五: 10 a.m. - 7 p.m.\nClosed on Sat, Sun & public holidays 星期六、日及公众假期休息\n\n📍Admiralty Trading Centre 金钟交易中心\nShop 51, 1/F Admiralty Centre, Admiralty, Hong Kong (Admiralty MTR Exit A) [Tower 2 Lift Lobby]\n香港金钟海富中心1楼51号铺 (金钟站A出口上一层右转) [二座写字楼大堂]\nMon-Fri 星期一至五9 a.m. - 8 p.m.\nSat 星期六 9 a.m. - 6 p.m.\nSun 星期日 12 p.m. - 6 p.m.\nPublic holidays 公众假期 See announcements 请留意通告\n\n📍Tsuen Wan Trading Centre 荃湾交易中心\nShop 78, 1/F Tsuen Fung Centre, Tsuen Wan (Tsuen Wan MTR Exit C) [Footbridge Level]\n荃湾荃丰中心商场1楼78号铺 (荃湾站C出口)\nMon-Fri 星期一至五11 a.m. - 8 p.m.\nSat 星期六 12 p.m. - 6 p.m\nClosed on Sun & public holidays 星期日及公众假期休息\n\n📍Day & Night Trading Centre 日夜交易中心\nDaily 每日: 24/7 24小时营业\n\n📱 Phone number电话: (852) 2328 3381 (Central 中环) / (852) 2358 3378 (Admiralty 金钟) / (852) 2788 3088 (Tsuen Wan 荃湾)\nInstagram: crypto.hongkong\nFacebook: Crypto HK 香港加密资产",
+        "sources": [
+          "Standard Answer #11"
+        ],
+        "confidence": 0.5459969639778137,
+        "timestamp": "2025-08-19T10:45:22.600997",
+        "user_id": "default_user",
+        "conversation_id": "health_check_5",
+        "reformulated_query": "如何购买以太坊？",
+        "classification": {
+          "question_type": "1",
+          "confidence": 0.7719624936580658,
+          "bert_a_label": "general_inquiry",
+          "bert_b_label": "branch_locations_hours",
+          "bert_b_confidence": 0.5459969639778137
+        },
+        "response_type": "standard",
+        "image_url": null
+      }
+    }
+  ]
+}

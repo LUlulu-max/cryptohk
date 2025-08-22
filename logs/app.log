@@ -1,0 +1,1950 @@
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:40:42.082901Z"}
+Load pretrained SentenceTransformer: BAAI/bge-m3
+Load pretrained SentenceTransformer: BAAI/bge-m3
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.843
+Pipeline classification: rag_retrieval, confidence: 0.843
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795155Z"}
+{"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795155Z"}
+{"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795513Z"}
+{"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795513Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795666Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795666Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795799Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795799Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795911Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:47.795911Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002AA9AE06900>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:50.488870Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002AA9AE06900>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:50.488870Z"}
+Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Detected language: zh-hant
+Detected language: zh-hant
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+4-class result: general_inquiry (confidence: 0.985)
+4-class result: general_inquiry (confidence: 0.985)
+Response language determined: zh-hant (preference: traditional_chinese)
+Response language determined: zh-hant (preference: traditional_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.909
+Pipeline classification: standard_answer, confidence: 0.909
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using traditional_chinese for traditional_chinese request
+Question 26: Using traditional_chinese for traditional_chinese request
+Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+Using language: traditional_chinese, Found answer: True
+Using language: traditional_chinese, Found answer: True
+Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+Detected potential encoding corruption in: What is Bitcoin?
+Detected potential encoding corruption in: What is Bitcoin?
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.529888Z"}
+{"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.529888Z"}
+{"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530093Z"}
+{"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530093Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530214Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530214Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530306Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530306Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530392Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:50.530392Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002A9AD0A8910>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:52.808888Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002A9AD0A8910>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:52.808888Z"}
+Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.748
+Pipeline classification: rag_retrieval, confidence: 0.748
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839181Z"}
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839181Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839344Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839344Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839490Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839490Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839703Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839703Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839811Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:52.839811Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002A9AD0A9310>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:55.111915Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002A9AD0A9310>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:55.111915Z"}
+Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Detected language: zh-hant
+Detected language: zh-hant
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hant (preference: traditional_chinese)
+Response language determined: zh-hant (preference: traditional_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.958
+Pipeline classification: rag_retrieval, confidence: 0.958
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148155Z"}
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148155Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148328Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148328Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148425Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148425Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148508Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148508Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148588Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:40:55.148588Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002AA9AE1B5C0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:57.409755Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002AA9AE1B5C0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:40:57.409755Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:46:10.181090Z"}
+Load pretrained SentenceTransformer: BAAI/bge-m3
+Load pretrained SentenceTransformer: BAAI/bge-m3
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.843
+Pipeline classification: rag_retrieval, confidence: 0.843
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121021Z"}
+{"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121021Z"}
+{"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121245Z"}
+{"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121245Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121326Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121326Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121375Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121375Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121413Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:16.121413Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202B5C0EA50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:18.818853Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202B5C0EA50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:18.818853Z"}
+Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Detected language: zh-hant
+Detected language: zh-hant
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+4-class result: general_inquiry (confidence: 0.985)
+4-class result: general_inquiry (confidence: 0.985)
+Response language determined: zh-hant (preference: traditional_chinese)
+Response language determined: zh-hant (preference: traditional_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.909
+Pipeline classification: standard_answer, confidence: 0.909
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using traditional_chinese for traditional_chinese request
+Question 26: Using traditional_chinese for traditional_chinese request
+Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+Using language: traditional_chinese, Found answer: True
+Using language: traditional_chinese, Found answer: True
+Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+Detected potential encoding corruption in: What is Bitcoin?
+Detected potential encoding corruption in: What is Bitcoin?
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.853842Z"}
+{"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.853842Z"}
+{"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.853977Z"}
+{"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.853977Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854048Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854048Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854095Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854095Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854139Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:18.854139Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202C5C94B90>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:21.127732Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202C5C94B90>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:21.127732Z"}
+Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.748
+Pipeline classification: rag_retrieval, confidence: 0.748
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154785Z"}
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154785Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154898Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154898Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154961Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.154961Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.155018Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.155018Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.155068Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:21.155068Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202C5C95590>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:23.437860Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202C5C95590>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:23.437860Z"}
+Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Detected language: zh-hant
+Detected language: zh-hant
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hant (preference: traditional_chinese)
+Response language determined: zh-hant (preference: traditional_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.958
+Pipeline classification: rag_retrieval, confidence: 0.958
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454395Z"}
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454395Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454528Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454528Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454582Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454582Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454625Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454625Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454668Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:46:23.454668Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202B5C1B820>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:25.727398Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000202B5C1B820>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:46:25.727398Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:50:38.082602Z"}
+Load pretrained SentenceTransformer: BAAI/bge-m3
+Load pretrained SentenceTransformer: BAAI/bge-m3
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.843
+Pipeline classification: rag_retrieval, confidence: 0.843
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809759Z"}
+{"event": "RAG Core: Starting process_query for message: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809759Z"}
+{"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809937Z"}
+{"event": "RAG Core: Sanitized query: \u4ec0\u4e48\u662f\u6bd4\u7279\u5e01...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809937Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809994Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.809994Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.810040Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.810040Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.810078Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:43.810078Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000017391D26A50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:46.506023Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000017391D26A50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:46.506023Z"}
+Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Original text length: 7, chars: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Detected language: zh-hant
+Detected language: zh-hant
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+Normalized text char codes: [20160, 40636, 26159, 27604, 29305, 24163, 65311]
+4-class result: general_inquiry (confidence: 0.985)
+4-class result: general_inquiry (confidence: 0.985)
+Response language determined: zh-hant (preference: traditional_chinese)
+Response language determined: zh-hant (preference: traditional_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.909
+Pipeline classification: standard_answer, confidence: 0.909
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using traditional_chinese for traditional_chinese request
+Question 26: Using traditional_chinese for traditional_chinese request
+Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+Language variant: zh-hant, Priority: ['traditional_chinese', 'simplified_chinese', 'english']
+Using language: traditional_chinese, Found answer: True
+Using language: traditional_chinese, Found answer: True
+Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+Returning standard answer for question 26 in language traditional_chinese (variant: zh-hant)
+Detected potential encoding corruption in: What is Bitcoin?
+Detected potential encoding corruption in: What is Bitcoin?
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531155Z"}
+{"event": "RAG Core: Starting process_query for message: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531155Z"}
+{"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531261Z"}
+{"event": "RAG Core: Sanitized query: What is Bitcoin?...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531261Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531331Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531331Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531393Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531393Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531448Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:46.531448Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000173A1D98B90>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:48.800140Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000173A1D98B90>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:48.800140Z"}
+Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Original text length: 8, chars: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+Normalized text char codes: [22914, 20309, 36141, 20080, 20197, 22826, 22346, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.748
+Pipeline classification: rag_retrieval, confidence: 0.748
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826062Z"}
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826062Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826173Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8d2d\u4e70\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826173Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826244Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826244Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826300Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826300Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826355Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:48.826355Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000173A1D99590>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:51.097426Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000173A1D99590>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:51.097426Z"}
+Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Original text length: 8, chars: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Detected language: zh-hant
+Detected language: zh-hant
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+Normalized text char codes: [22914, 20309, 36092, 36023, 20197, 22826, 22346, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hant (preference: traditional_chinese)
+Response language determined: zh-hant (preference: traditional_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.958
+Pipeline classification: rag_retrieval, confidence: 0.958
+Processing with RAG retrieval system
+Processing with RAG retrieval system
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123761Z"}
+{"event": "RAG Core: Starting process_query for message: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a\uff1f...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123761Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123871Z"}
+{"event": "RAG Core: Sanitized query: \u5982\u4f55\u8cfc\u8cb7\u4ee5\u592a\u574a...", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123871Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123940Z"}
+{"event": "RAG Core: Using category 3 from context", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.123940Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.124007Z"}
+{"event": "RAG Core: Found conversation_id: None", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.124007Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.124065Z"}
+{"event": "RAG Core: No conversation_id, skipping chat history", "logger": "src.rag.core", "level": "info", "timestamp": "2025-08-14T06:50:51.124065Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000017391D336F0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:53.387205Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000017391D336F0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:50:53.387205Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:52:23.839715Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T06:52:45.469469Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F160A660>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:52:53.796862Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F160A660>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:52:53.796862Z"}
+Detected potential encoding corruption in: What is Bitcoin?
+Detected potential encoding corruption in: What is Bitcoin?
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F11807D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:52:56.175393Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F11807D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:52:56.175393Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F1180F50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:52:58.470057Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F1180F50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:52:58.470057Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F160FBB0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:53:00.772829Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001B4F160FBB0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T06:53:00.772829Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002166DBA7230>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:34.692583Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002166DBA7230>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:34.692583Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000216FCF46210>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:37.004775Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000216FCF46210>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:37.004775Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000216FCF460D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:39.425132Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000216FCF460D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:39.425132Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002166DBEA2C0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:41.788120Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002166DBEA2C0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:41.788120Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002166DBEAB10>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:44.096335Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000002166DBEAB10>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:44.096335Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000216FCF996D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:46.393936Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x00000216FCF996D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T07:01:46.393936Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:23:38.254837Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000027B81512900>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T08:23:48.519119Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000027B81512900>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T08:23:48.519119Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000027B9257C550>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T08:23:50.872098Z"}
+{"event": "Error generating response: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x0000027B9257C550>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.rag.llm", "level": "error", "timestamp": "2025-08-14T08:23:50.872098Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:35:59.723649Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:37:45.235054Z"}
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:38:36.592347Z"}
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T08:57:27.845364Z"}
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Starting classification for text: What are your operating hours?
+Starting classification for text: What are your operating hours?
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What are your operating hours?
+Normalized text: What are your operating hours?
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Input message: What are your operating hours?... (has Chinese: False)
+Input message: What are your operating hours?... (has Chinese: False)
+Starting classification for text: What are your operating hours?
+Starting classification for text: What are your operating hours?
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What are your operating hours?
+Normalized text: What are your operating hours?
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.999
+Pipeline classification: standard_answer, confidence: 0.999
+Question type: QuestionType.SET_A
+Question type: QuestionType.SET_A
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=0.999
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=0.999
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11: Using english for english request
+Question 11: Using english for english request
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Using language: english, Found answer: True
+Using language: english, Found answer: True
+Returning standard answer for question 11 in language english (variant: en)
+Returning standard answer for question 11 in language english (variant: en)
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: zh
+Language code: zh
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: zh
+Language code: zh
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.999
+Pipeline classification: standard_answer, confidence: 0.999
+Question type: QuestionType.SET_A
+Question type: QuestionType.SET_A
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=1.000
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=1.000
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11: Using simplified_chinese for simplified_chinese request
+Question 11: Using simplified_chinese for simplified_chinese request
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Using language: simplified_chinese, Found answer: True
+Using language: simplified_chinese, Found answer: True
+Returning standard answer for question 11 in language simplified_chinese (variant: zh-hans)
+Returning standard answer for question 11 in language simplified_chinese (variant: zh-hans)
+Starting classification for text: What is today's USDT rate?
+Starting classification for text: What is today's USDT rate?
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is today's USDT rate?
+Normalized text: What is today's USDT rate?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Input message: What is today's USDT rate?... (has Chinese: False)
+Input message: What is today's USDT rate?... (has Chinese: False)
+Starting classification for text: What is today's USDT rate?
+Starting classification for text: What is today's USDT rate?
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is today's USDT rate?
+Normalized text: What is today's USDT rate?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.999
+Pipeline classification: standard_answer, confidence: 0.999
+Question type: QuestionType.SET_B
+Question type: QuestionType.SET_B
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using english for english request
+Question 26: Using english for english request
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Using language: english, Found answer: True
+Using language: english, Found answer: True
+Returning standard answer for question 26 in language english (variant: en)
+Returning standard answer for question 26 in language english (variant: en)
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.999
+Pipeline classification: rag_retrieval, confidence: 0.999
+Question type: QuestionType.SET_B
+Question type: QuestionType.SET_B
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using simplified_chinese for simplified_chinese request
+Question 26: Using simplified_chinese for simplified_chinese request
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Using language: simplified_chinese, Found answer: True
+Using language: simplified_chinese, Found answer: True
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Starting classification for text: What's the weather today?
+Starting classification for text: What's the weather today?
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What's the weather today?
+Normalized text: What's the weather today?
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+4-class result: trading_service (confidence: 0.610)
+4-class result: trading_service (confidence: 0.610)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Input message: What's the weather today?... (has Chinese: False)
+Input message: What's the weather today?... (has Chinese: False)
+Starting classification for text: What's the weather today?
+Starting classification for text: What's the weather today?
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What's the weather today?
+Normalized text: What's the weather today?
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+4-class result: trading_service (confidence: 0.610)
+4-class result: trading_service (confidence: 0.610)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.701
+Pipeline classification: standard_answer, confidence: 0.701
+Question type: QuestionType.SET_B
+Question type: QuestionType.SET_B
+Handling QuestionType.SET_B with BERT B classification: question_id=29, confidence=0.792
+Handling QuestionType.SET_B with BERT B classification: question_id=29, confidence=0.792
+Question 29 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 29 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 29: Using english for english request
+Question 29: Using english for english request
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Using language: english, Found answer: True
+Using language: english, Found answer: True
+Returning standard answer for question 29 in language english (variant: en)
+Returning standard answer for question 29 in language english (variant: en)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T09:01:45.353332Z"}
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Starting classification for text: What are your operating hours?
+Starting classification for text: What are your operating hours?
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What are your operating hours?
+Normalized text: What are your operating hours?
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Input message: What are your operating hours?... (has Chinese: False)
+Input message: What are your operating hours?... (has Chinese: False)
+Starting classification for text: What are your operating hours?
+Starting classification for text: What are your operating hours?
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Original text length: 30, chars: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What are your operating hours?
+Normalized text: What are your operating hours?
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+Normalized text char codes: [87, 104, 97, 116, 32, 97, 114, 101, 32, 121]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.999
+Pipeline classification: standard_answer, confidence: 0.999
+Question type: QuestionType.SET_A
+Question type: QuestionType.SET_A
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=0.999
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=0.999
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11: Using english for english request
+Question 11: Using english for english request
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Using language: english, Found answer: True
+Using language: english, Found answer: True
+Returning standard answer for question 11 in language english (variant: en)
+Returning standard answer for question 11 in language english (variant: en)
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: zh
+Language code: zh
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Original text length: 10, chars: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: zh
+Language code: zh
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+Normalized text char codes: [35831, 38382, 20320, 20204, 30340, 33829, 19994, 26102, 38388, 65311]
+4-class result: general_inquiry (confidence: 0.998)
+4-class result: general_inquiry (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.999
+Pipeline classification: standard_answer, confidence: 0.999
+Question type: QuestionType.SET_A
+Question type: QuestionType.SET_A
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=1.000
+Handling QuestionType.SET_A with BERT B classification: question_id=11, confidence=1.000
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 11: Using simplified_chinese for simplified_chinese request
+Question 11: Using simplified_chinese for simplified_chinese request
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Using language: simplified_chinese, Found answer: True
+Using language: simplified_chinese, Found answer: True
+Returning standard answer for question 11 in language simplified_chinese (variant: zh-hans)
+Returning standard answer for question 11 in language simplified_chinese (variant: zh-hans)
+Starting classification for text: What is today's USDT rate?
+Starting classification for text: What is today's USDT rate?
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is today's USDT rate?
+Normalized text: What is today's USDT rate?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Input message: What is today's USDT rate?... (has Chinese: False)
+Input message: What is today's USDT rate?... (has Chinese: False)
+Starting classification for text: What is today's USDT rate?
+Starting classification for text: What is today's USDT rate?
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Original text length: 26, chars: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is today's USDT rate?
+Normalized text: What is today's USDT rate?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 116, 111]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.999
+Pipeline classification: standard_answer, confidence: 0.999
+Question type: QuestionType.SET_B
+Question type: QuestionType.SET_B
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using english for english request
+Question 26: Using english for english request
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Using language: english, Found answer: True
+Using language: english, Found answer: True
+Returning standard answer for question 26 in language english (variant: en)
+Returning standard answer for question 26 in language english (variant: en)
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Original text length: 11, chars: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+Normalized text char codes: [20170, 26085, 85, 83, 68, 84, 27719, 29575, 22810, 23569]
+4-class result: trading_service (confidence: 0.998)
+4-class result: trading_service (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.999
+Pipeline classification: rag_retrieval, confidence: 0.999
+Question type: QuestionType.SET_B
+Question type: QuestionType.SET_B
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Handling QuestionType.SET_B with BERT B classification: question_id=26, confidence=1.000
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using simplified_chinese for simplified_chinese request
+Question 26: Using simplified_chinese for simplified_chinese request
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Using language: simplified_chinese, Found answer: True
+Using language: simplified_chinese, Found answer: True
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Starting classification for text: What's the weather today?
+Starting classification for text: What's the weather today?
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What's the weather today?
+Normalized text: What's the weather today?
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+4-class result: trading_service (confidence: 0.610)
+4-class result: trading_service (confidence: 0.610)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Input message: What's the weather today?... (has Chinese: False)
+Input message: What's the weather today?... (has Chinese: False)
+Starting classification for text: What's the weather today?
+Starting classification for text: What's the weather today?
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Original text length: 25, chars: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What's the weather today?
+Normalized text: What's the weather today?
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+Normalized text char codes: [87, 104, 97, 116, 39, 115, 32, 116, 104, 101]
+4-class result: trading_service (confidence: 0.610)
+4-class result: trading_service (confidence: 0.610)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Pipeline classification: standard_answer, confidence: 0.701
+Pipeline classification: standard_answer, confidence: 0.701
+Question type: QuestionType.SET_B
+Question type: QuestionType.SET_B
+Handling QuestionType.SET_B with BERT B classification: question_id=29, confidence=0.792
+Handling QuestionType.SET_B with BERT B classification: question_id=29, confidence=0.792
+Question 29 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 29 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 29: Using english for english request
+Question 29: Using english for english request
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Language variant: en, Priority: ['english', 'traditional_chinese', 'simplified_chinese']
+Using language: english, Found answer: True
+Using language: english, Found answer: True
+Returning standard answer for question 29 in language english (variant: en)
+Returning standard answer for question 29 in language english (variant: en)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T09:14:03.447371Z"}
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.843
+Pipeline classification: rag_retrieval, confidence: 0.843
+Question type: QuestionType.SET_A
+Question type: QuestionType.SET_A
+Handling QuestionType.SET_A with BERT B classification: question_id=26, confidence=0.938
+Handling QuestionType.SET_A with BERT B classification: question_id=26, confidence=0.938
+SET_A question got BERT B class 26, expected 0-25
+SET_A question got BERT B class 26, expected 0-25
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using simplified_chinese for simplified_chinese request
+Question 26: Using simplified_chinese for simplified_chinese request
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Using language: simplified_chinese, Found answer: True
+Using language: simplified_chinese, Found answer: True
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Pipeline classification: thank_you, confidence: 0.998
+Pipeline classification: thank_you, confidence: 0.998
+Question type: QuestionType.SET_C
+Question type: QuestionType.SET_C
+Thank you routing - providing language-appropriate response
+Thank you routing - providing language-appropriate response
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+Starting classification for text: Thank you for your help
+Starting classification for text: Thank you for your help
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: Thank you for your help.
+Normalized text: Thank you for your help.
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Input message: Thank you for your help... (has Chinese: False)
+Input message: Thank you for your help... (has Chinese: False)
+Starting classification for text: Thank you for your help
+Starting classification for text: Thank you for your help
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: Thank you for your help.
+Normalized text: Thank you for your help.
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Pipeline classification: thank_you, confidence: 0.998
+Pipeline classification: thank_you, confidence: 0.998
+Question type: QuestionType.SET_C
+Question type: QuestionType.SET_C
+Thank you routing - providing language-appropriate response
+Thank you routing - providing language-appropriate response
+Starting classification for text: What does DeFi mean?
+Starting classification for text: What does DeFi mean?
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What does DeFi mean?
+Normalized text: What does DeFi mean?
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Input message: What does DeFi mean?... (has Chinese: False)
+Input message: What does DeFi mean?... (has Chinese: False)
+Starting classification for text: What does DeFi mean?
+Starting classification for text: What does DeFi mean?
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What does DeFi mean?
+Normalized text: What does DeFi mean?
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-14T09:45:07.820669Z"}
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loading BERT_A model (4-class classification)...
+Loading BERT_A model (4-class classification)...
+Loading BERT_B model (30-class classification)...
+Loading BERT_B model (30-class classification)...
+Models loaded successfully, using device: cuda
+Models loaded successfully, using device: cuda
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Loaded 30 standard answers from c:\Users\admin\OneDrive\Desktop\cryptocs\crypto_expert\data\crypto_data.txt
+Question 26 english sample: In accordance to the requireme
+Question 26 english sample: In accordance to the requireme
+Question 29 english sample: Please hold, our customer serv
+Question 29 english sample: Please hold, our customer serv
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Original text length: 7, chars: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+Normalized text char codes: [20160, 20040, 26159, 27604, 29305, 24065, 65311]
+4-class result: general_inquiry (confidence: 0.748)
+4-class result: general_inquiry (confidence: 0.748)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Calling BERT_B for detailed classification...
+Calling BERT_B for detailed classification...
+Classification completed. Routing decision: standard_answer
+Classification completed. Routing decision: standard_answer
+Detected Chinese crypto question - routing to RAG
+Detected Chinese crypto question - routing to RAG
+Pipeline classification: rag_retrieval, confidence: 0.843
+Pipeline classification: rag_retrieval, confidence: 0.843
+Question type: QuestionType.SET_A
+Question type: QuestionType.SET_A
+Handling QuestionType.SET_A with BERT B classification: question_id=26, confidence=0.938
+Handling QuestionType.SET_A with BERT B classification: question_id=26, confidence=0.938
+SET_A question got BERT B class 26, expected 0-25
+SET_A question got BERT B class 26, expected 0-25
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26 available languages: ['english', 'traditional_chinese', 'simplified_chinese']
+Question 26: Using simplified_chinese for simplified_chinese request
+Question 26: Using simplified_chinese for simplified_chinese request
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Language variant: zh-hans, Priority: ['simplified_chinese', 'traditional_chinese', 'english']
+Using language: simplified_chinese, Found answer: True
+Using language: simplified_chinese, Found answer: True
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Returning standard answer for question 26 in language simplified_chinese (variant: zh-hans)
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Original text length: 6, chars: [35874, 35874, 20320, 30340, 24110, 21161]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+Normalized text char codes: [35874, 35874, 20320, 30340, 24110, 21161, 12290]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Pipeline classification: thank_you, confidence: 0.998
+Pipeline classification: thank_you, confidence: 0.998
+Question type: QuestionType.SET_C
+Question type: QuestionType.SET_C
+Thank you routing - providing language-appropriate response
+Thank you routing - providing language-appropriate response
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Original text length: 10, chars: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Detected language: zh-hans
+Detected language: zh-hans
+Language confidence: 0.7
+Language confidence: 0.7
+Language code: zh
+Language code: zh
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+Normalized text char codes: [68, 101, 70, 105, 26159, 20160, 20040, 24847, 24605, 65311]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: zh-hans (preference: simplified_chinese)
+Response language determined: zh-hans (preference: simplified_chinese)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Input message: What is Bitcoin?... (has Chinese: False)
+Input message: What is Bitcoin?... (has Chinese: False)
+Starting classification for text: What is Bitcoin?
+Starting classification for text: What is Bitcoin?
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Original text length: 16, chars: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What is Bitcoin?
+Normalized text: What is Bitcoin?
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+Normalized text char codes: [87, 104, 97, 116, 32, 105, 115, 32, 66, 105]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+Starting classification for text: Thank you for your help
+Starting classification for text: Thank you for your help
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: Thank you for your help.
+Normalized text: Thank you for your help.
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Input message: Thank you for your help... (has Chinese: False)
+Input message: Thank you for your help... (has Chinese: False)
+Starting classification for text: Thank you for your help
+Starting classification for text: Thank you for your help
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Original text length: 23, chars: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: Thank you for your help.
+Normalized text: Thank you for your help.
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+Normalized text char codes: [84, 104, 97, 110, 107, 32, 121, 111, 117, 32]
+4-class result: unrelated_questions (confidence: 0.998)
+4-class result: unrelated_questions (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: thank_you
+Classification completed. Routing decision: thank_you
+Pipeline classification: thank_you, confidence: 0.998
+Pipeline classification: thank_you, confidence: 0.998
+Question type: QuestionType.SET_C
+Question type: QuestionType.SET_C
+Thank you routing - providing language-appropriate response
+Thank you routing - providing language-appropriate response
+Starting classification for text: What does DeFi mean?
+Starting classification for text: What does DeFi mean?
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What does DeFi mean?
+Normalized text: What does DeFi mean?
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Input message: What does DeFi mean?... (has Chinese: False)
+Input message: What does DeFi mean?... (has Chinese: False)
+Starting classification for text: What does DeFi mean?
+Starting classification for text: What does DeFi mean?
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Original text length: 20, chars: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Detected language: en
+Detected language: en
+Language confidence: 0.9
+Language confidence: 0.9
+Language code: en
+Language code: en
+Normalized text: What does DeFi mean?
+Normalized text: What does DeFi mean?
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+Normalized text char codes: [87, 104, 97, 116, 32, 100, 111, 101, 115, 32]
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+4-class result: basic_crypto_knowledge (confidence: 0.998)
+Response language determined: en (preference: english)
+Response language determined: en (preference: english)
+Classification completed. Routing decision: rag_retrieval
+Classification completed. Routing decision: rag_retrieval
+Pipeline classification: rag_retrieval, confidence: 0.998
+Pipeline classification: rag_retrieval, confidence: 0.998
+Question type: QuestionType.SET_D
+Question type: QuestionType.SET_D
+RAG system not available
+RAG system not available
+{"event": "Failed to connect to DynamoDB: An error occurred (UnrecognizedClientException) when calling the ListTables operation: The security token included in the request is invalid.", "logger": "src.services.dynamodb_service", "level": "error", "timestamp": "2025-08-21T03:44:17.287702Z"}
+{"event": "Query needs reformulation: '\u5b83\u5b89\u5168\u5417\uff1f' (has reference word '\u5b83' and history)", "logger": "src.services.chat_history_integration", "level": "info", "timestamp": "2025-08-21T03:44:17.293670Z"}
+{"event": "Query needs reformulation: '\u5b83\u5b89\u5168\u5417\uff1f' (has reference word '\u5b83' and history)", "logger": "src.services.chat_history_integration", "level": "info", "timestamp": "2025-08-21T03:44:17.293670Z"}
+{"event": "Reformulating query with LLM: \u5b83\u5b89\u5168\u5417\uff1f...", "logger": "src.services.query_reformulation_service", "level": "info", "timestamp": "2025-08-21T03:44:17.293824Z"}
+{"event": "Reformulating query with LLM: \u5b83\u5b89\u5168\u5417\uff1f...", "logger": "src.services.query_reformulation_service", "level": "info", "timestamp": "2025-08-21T03:44:17.293824Z"}
+{"event": "Error in query reformulation: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001FFC9D6EA50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.services.query_reformulation_service", "level": "error", "timestamp": "2025-08-21T03:44:19.973030Z"}
+{"event": "Error in query reformulation: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001FFC9D6EA50>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.services.query_reformulation_service", "level": "error", "timestamp": "2025-08-21T03:44:19.973030Z"}
+{"event": "Query needs reformulation: '\u53ef\u4ee5\u4e70\u4e00\u4e2a\u5417\uff1f' (has reference word '\u4e70\u4e00\u4e2a' and history)", "logger": "src.services.chat_history_integration", "level": "info", "timestamp": "2025-08-21T03:44:19.973499Z"}
+{"event": "Query needs reformulation: '\u53ef\u4ee5\u4e70\u4e00\u4e2a\u5417\uff1f' (has reference word '\u4e70\u4e00\u4e2a' and history)", "logger": "src.services.chat_history_integration", "level": "info", "timestamp": "2025-08-21T03:44:19.973499Z"}
+{"event": "Reformulating query with LLM: \u53ef\u4ee5\u4e70\u4e00\u4e2a\u5417\uff1f...", "logger": "src.services.query_reformulation_service", "level": "info", "timestamp": "2025-08-21T03:44:19.973665Z"}
+{"event": "Reformulating query with LLM: \u53ef\u4ee5\u4e70\u4e00\u4e2a\u5417\uff1f...", "logger": "src.services.query_reformulation_service", "level": "info", "timestamp": "2025-08-21T03:44:19.973665Z"}
+{"event": "Error in query reformulation: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001FFC95074D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.services.query_reformulation_service", "level": "error", "timestamp": "2025-08-21T03:44:22.243438Z"}
+{"event": "Error in query reformulation: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x000001FFC95074D0>: Failed to resolve 'ollama' ([Errno 11001] getaddrinfo failed)\"))", "logger": "src.services.query_reformulation_service", "level": "error", "timestamp": "2025-08-21T03:44:22.243438Z"}

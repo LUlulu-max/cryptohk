@@ -96,20 +96,20 @@
       "text": "Thanks.\nAre you working till 8pm today? I need to exchange USDT to HKD.",
       "original_label": 0,
       "new_class_index": 11,
-      "new_class_name": "Deposit and Withdrawal Services",
+      "new_class_name": "Branch Locations and Operating Hours",
       "confidence": 0.8
     },
     {
       "text": "Hello. I'd like to exchange USDT to HKD and receive HKD to my HK bank card. Is it possible?",
       "original_label": 0,
       "new_class_index": 18,
-      "new_class_name": "Branch Locations and Operating Hours",
+      "new_class_name": "Deposit and Withdrawal Services",
       "confidence": 0.8
     },
     {
       "text": "Hi. Are you working today?",
       "original_label": 0,
-      "new_class_index": 18,
+      "new_class_index": 11,
       "new_class_name": "Branch Locations and Operating Hours",
       "confidence": 0.8
     },
@@ -299,7 +299,7 @@
       "text": "我可以去拎左個3m先\n13m就4點到荃灣",
       "original_label": 1,
       "new_class_index": 29,
-      "new_class_name": "Deposit and Withdrawal Services",
+      "new_class_name": "Make a Reservation",
       "confidence": 0.8
     },
     {
@@ -1216,14 +1216,14 @@
       "text": "我想將我的香港物業放上區塊鏈度售賣",
       "original_label": 0,
       "new_class_index": 7,
-      "new_class_name": "Wallet Transfer Guidances",
+      "new_class_name": "Wallet Transfer Guidance",
       "confidence": 0.8
     },
     {
       "text": "但係唔可以留言\n我想將我的物業放在區塊鏈上售賣\n林生\n🙇🏻🙇🏻\n我自己有層樓要放售，願意接受BTC或其他加密資產付款，林生請有冇咩渠道出post或點搵買家好🙇🏻🙇🏻🙇🏻",
       "original_label": 0,
       "new_class_index": 7,
-      "new_class_name": "Wallet Transfer Guidances",
+      "new_class_name": "Wallet Transfer Guidance",
       "confidence": 0.8
     },
     {
@@ -1748,7 +1748,7 @@
       "text": "我去中環",
       "original_label": 1,
       "new_class_index": 29,
-      "new_class_name": "Trading Process",
+      "new_class_name": "Make a Reservation",
       "confidence": 0.8
     },
     {
@@ -2441,7 +2441,7 @@
       "text": "長期合作的，10萬現金買U，什麼匯率？",
       "original_label": 1,
       "new_class_index": 26,
-      "new_class_name": "Rate                                Inquiry",
+      "new_class_name": "Rate Inquiry",
       "confidence": 0.8
     },
     {
@@ -2651,21 +2651,21 @@
       "text": "想申請24/7",
       "original_label": 0,
       "new_class_index": 9,
-      "new_class_name": "Wallet Transfer Guidance",
+      "new_class_name": "Wallet Type Comparison",
       "confidence": 0.8
     },
     {
       "text": "24/7 一筆10萬起 你ok?",
       "original_label": 0,
       "new_class_index": 9,
-      "new_class_name": "Wallet Transfer Guidance",
+      "new_class_name": "Wallet Type Comparison",
       "confidence": 0.8
     },
     {
       "text": "可唔可以申請左先？",
       "original_label": 0,
       "new_class_index": 9,
-      "new_class_name": "Wallet Transfer Guidance",
+      "new_class_name": "Wallet Type Comparison",
       "confidence": 0.8
     },
     {
@@ -5136,7 +5136,7 @@
       "text": "想請問出金超過十萬要預約？\n最快可以幾時出金？",
       "original_label": 0,
       "new_class_index": 18,
-      "new_class_name": "Reservation Requirement",
+      "new_class_name": "Deposit and Withdrawal Services",
       "confidence": 0.8
     },
     {
@@ -5513,7 +5513,7 @@
     {
       "text": "係咪$618？\n係",
       "original_label": 0,
-      "new_class_index": 7,
+      "new_class_index": 9,
       "new_class_name": "Wallet Type Comparison",
       "confidence": 0.8
     },
@@ -6018,7 +6018,7 @@
       "text": "OTC trading",
       "original_label": 0,
       "new_class_index": 17,
-      "new_class_name": "Deposit Source Clarifications",
+      "new_class_name": "Deposit Source Clarification",
       "confidence": 0.8
     },
     {

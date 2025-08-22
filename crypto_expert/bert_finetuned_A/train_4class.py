@@ -14,10 +14,41 @@ from sklearn.metrics import accuracy_score, precision_recall_fscore_support, cla
 from collections import Counter
 import os
 
+def augment_text(text: str) -> list:
+    """
+    对文本进行数据增强，创建不同标点版本
+    """
+    augmented = []
+    # 清理文本，标准化空白字符
+    text = ' '.join(text.strip().split())
+    augmented.append(text)  # 添加原始文本
+    
+    # 清理文本，去除末尾标点
+    cleaned_text = text.rstrip('?？!！.。')
+    
+    # 检查是否是问句（以疑问词开头）
+    question_words = ['what', 'where', 'when', 'why', 'how', 'which', 'who',
+                     '什么', '哪里', '为什么', '怎么', '如何', '多少', '谁', '哪个']
+    is_question = any(cleaned_text.lower().startswith(word) for word in question_words)
+    
+    if cleaned_text != text:  # 原文有标点
+        augmented.append(cleaned_text)  # 添加无标点版本
+    else:  # 原文无标点
+        if is_question:
+            augmented.append(cleaned_text + '?')  # 英文问号
+            augmented.append(cleaned_text + '？')  # 中文问号
+        else:
+            augmented.append(cleaned_text + '。')  # 中文句号
+            augmented.append(cleaned_text + '.')   # 英文句号
+    
+    return list(set(augmented))  # 去重
+
 def load_data(file_path):
-    """加载数据并确保标签为0-3"""
+    """加载数据并进行增强"""
     texts = []
     labels = []
+    augmented_texts = []
+    augmented_labels = []
     
     with open(file_path, "r", encoding="utf-8") as f:
         for line_num, line in enumerate(f, 1):
@@ -40,17 +71,22 @@ def load_data(file_path):
                         print(f"Warning: Label {label} at line {line_num} is out of range [0-3], skipping")
                         continue
                     
-                    # 只有当标签有效时才添加文本和标签
-                    texts.append(data_point['text'])
-                    labels.append(label)
+                    # 数据增强
+                    original_text = data_point['text']
+                    augmented = augment_text(original_text)
+                    augmented_texts.extend(augmented)
+                    augmented_labels.extend([label] * len(augmented))
+                    
                 except (json.JSONDecodeError, KeyError, ValueError) as e:
                     print(f"Skipping line {line_num} due to error: {e}")
                     continue
     
-    return texts, labels
+    print(f"Original dataset size: {len(texts)}")
+    print(f"Augmented dataset size: {len(augmented_texts)}")
+    return augmented_texts, augmented_labels
 
 def convert_numpy_types(obj):
-    """转换numpy类型为Python原生类型，用于JSON序列化"""
+    """转换numpy类型为Python原生类型,用于JSON序列化"""
     if isinstance(obj, np.integer):
         return int(obj)
     elif isinstance(obj, np.floating):
@@ -217,25 +253,29 @@ def main():
     # 数据整理器
     data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
     
-    # 训练参数
+    # 训练参数 - 针对增强数据集优化
     training_args = TrainingArguments(
         output_dir="C:/Users/admin/OneDrive/Desktop/cryptocs/crypto_expert/bert_finetuned_A/classification_model",
         learning_rate=2e-5,
         per_device_train_batch_size=16,
         per_device_eval_batch_size=16,
-        num_train_epochs=3,
+        num_train_epochs=5,  # 增加训练轮数
         weight_decay=0.01,
-        eval_strategy="epoch",
-        save_strategy="epoch",
+        eval_strategy="steps",  # 更频繁的评估
+        eval_steps=100,
+        save_strategy="steps",
+        save_steps=100,
         load_best_model_at_end=True,
         push_to_hub=False,
         logging_dir="./logs",
-        logging_steps=100,
+        logging_steps=50,
         save_total_limit=3,
         metric_for_best_model="f1",
         greater_is_better=True,
-        warmup_steps=500,
+        warmup_ratio=0.1,  # 使用比例而不是步数
         dataloader_num_workers=4,
+        gradient_accumulation_steps=2,  # 添加梯度累积
+        fp16=True,  # 使用混合精度训练
     )
     
     # 创建训练器
@@ -269,9 +309,42 @@ def main():
     # 打印详细的分类报告
     print("\nDetailed Classification Report:")
     print(classification_report(test_labels, pred_labels, 
-                              target_names=["class_0", "class_1", "class_2", "class_3"]))
+                              target_names=["general_inquiry", "trading_service", 
+                                          "unrelated_questions", "basic_crypto_knowledge"]))
     
-    print("Training completed successfully!")
+    # 测试有无标点的样例
+    test_examples = [
+        "where are you located",  # 无标点
+        "where are you located?",  # 英文问号
+        "where are you located？",  # 中文问号
+        "what is bitcoin",        # 无标点
+        "what is bitcoin?",       # 英文问号
+        "what is bitcoin？",      # 中文问号
+        "今日U換港咩價",         # 无标点
+        "今日U換港咩價？",       # 中文问号
+        "今日U換港咩價?"         # 英文问号
+    ]
+    
+    print("\nTesting with example queries:")
+    model.eval()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model.to(device)
+    
+    for example in test_examples:
+        inputs = tokenizer(example, return_tensors="pt", truncation=True, padding=True)
+        inputs = {k: v.to(device) for k, v in inputs.items()}
+        
+        with torch.no_grad():
+            outputs = model(**inputs)
+            probs = torch.softmax(outputs.logits, dim=-1)
+            pred_class = torch.argmax(probs, dim=-1).item()
+            confidence = probs[0][pred_class].item()
+            
+        print(f"\nInput: {example}")
+        print(f"Predicted class: {model.config.id2label[pred_class]}")
+        print(f"Confidence: {confidence:.4f}")
+    
+    print("\nTraining completed successfully!")
 
 if __name__ == "__main__":
-    main() 
+    main()

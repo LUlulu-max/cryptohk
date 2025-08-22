@@ -41,6 +41,7 @@ class ChatResponse(BaseModel):
     confidence: Optional[float] = None
     timestamp: datetime = Field(default_factory=datetime.utcnow)
     user_id: Optional[str] = None
+    conversation_id: Optional[str] = Field(default=None, description="Conversation ID for tracking chat history")
     reformulated_query: Optional[str] = Field(default=None, description="Reformulated version of the original query")
     classification: Optional[ClassificationResult] = Field(default=None, description="Classification result for the question")
     response_type: Optional[str] = Field(default=None, description="Type of response: standard, fixed, ignored, or rag")

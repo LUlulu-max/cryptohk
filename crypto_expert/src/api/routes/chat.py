@@ -6,6 +6,8 @@ from src.models.schemas import ChatRequest, ChatResponse
 from src.rag.core import RAGSystem
 from src.services.chat_history_manager import chat_history_manager
 from src.services.question_handler import QuestionHandler
+from src.services.chat_history_integration import chat_history_integration
+from src.services.query_reformulation_service import query_reformulation_service
 
 # Initialize RAG system and question handler
 _rag_system = None
@@ -32,20 +34,112 @@ async def chat_endpoint(
     request: Request,
     chat_request: ChatRequest
 ):
-    """Main chat endpoint with integrated classification workflow."""
+    """Main chat endpoint with integrated classification workflow and context-aware processing."""
     try:
+        # Fix encoding issues in the message before processing
+        original_message = chat_request.message
+        
+        # Add comprehensive encoding debugging
+        print(f"DEBUG: Received message: '{original_message}'")
+        print(f"DEBUG: Message length: {len(original_message)}")
+        print(f"DEBUG: Message bytes: {original_message.encode('utf-8', errors='replace')}")
+        print(f"DEBUG: Message char codes: {[ord(c) for c in original_message]}")
+        
+        # Check for encoding corruption (question marks or replacement characters)
+        if '?' in original_message and len(original_message) < 20:
+            # Log potential encoding issue
+            print(f"DEBUG: Potential encoding issue detected in message: {original_message}")
+            print(f"DEBUG: Message char codes: {[ord(c) for c in original_message]}")
+        
+        # Check for replacement characters
+        if '�' in original_message:
+            print(f"DEBUG: Replacement characters detected in message: {original_message}")
+        
         # Set user context (using a default user ID since auth is removed)
         chat_request.user_id = "default_user"
         
-        # Extract conversation_id from context if available
+        # Extract conversation_id from multiple sources
         conversation_id = None
-        if chat_request.context and 'conversation_id' in chat_request.context:
+        # First check if it's provided directly in the request
+        if chat_request.conversation_id:
+            conversation_id = chat_request.conversation_id
+        # Fallback to context if available
+        elif chat_request.context and 'conversation_id' in chat_request.context:
             conversation_id = chat_request.context['conversation_id']
-            # Store it in the request for the RAG system
-            chat_request.conversation_id = conversation_id
+        
+        # If no conversation_id is provided, generate a new one for new conversations
+        if not conversation_id:
+            import uuid
+            conversation_id = str(uuid.uuid4())
+            print(f"🆕 Generated new conversation_id: {conversation_id}")
+        
+        # Store it in the request for the RAG system
+        chat_request.conversation_id = conversation_id
+        
+        # Save user message to history BEFORE processing (always save for any conversation)
+        chat_history_integration.save_user_message(
+            conversation_id=conversation_id,
+            user_message=original_message,
+            user_id=chat_request.user_id
+        )
+        
+        # Check if query needs reformulation based on context
+        reformulated_query = None
+        print(f"🔍 DEBUG: Checking reformulation for: '{original_message}', conversation_id: {conversation_id}")
+        
+        if conversation_id and chat_history_integration.needs_query_reformulation(original_message, conversation_id):
+            print(f"✅ DEBUG: Query NEEDS reformulation")
+            # Get language info for reformulation (will be determined during classification)
+            # For now, do a simple language detection
+            has_chinese = any('\u4e00' <= char <= '\u9fff' for char in original_message)
+            if has_chinese:
+                # Simple Chinese variant detection
+                simplified_chars = ['什么', '比特币', '货币', '问题', '个', '买']
+                has_simplified = any(char in original_message for char in simplified_chars)
+                language_info = {
+                    "variant": "zh-hans" if has_simplified else "zh-hant",
+                    "language_code": "zh"
+                }
+            else:
+                language_info = {"variant": "en", "language_code": "en"}
+            
+            print(f"🌐 DEBUG: Language info: {language_info}")
+            
+            reformulated_query = query_reformulation_service.reformulate_query(
+                original_query=original_message,
+                conversation_id=conversation_id,
+                language_info=language_info
+            )
+            
+            print(f"🔄 DEBUG: Reformulation result: '{reformulated_query}'")
+            
+            # Use reformulated query for processing if it's different
+            if reformulated_query != original_message:
+                chat_request.message = reformulated_query
+                print(f"🔄 Query reformulated: '{original_message}' -> '{reformulated_query}'")
+            else:
+                print(f"⚠️ DEBUG: No change in reformulation")
+                reformulated_query = None  # No reformulation occurred
+        else:
+            if not conversation_id:
+                print(f"❌ DEBUG: No conversation_id provided")
+            else:
+                print(f"❌ DEBUG: Query does NOT need reformulation")
+            reformulated_query = None  # No reformulation occurred
         
         # Process query through classification workflow
-        response = get_question_handler().process_question(chat_request)
+        # Note: chat_request.message now contains the query to be classified (original or reformulated)
+        response = get_question_handler().process_question(chat_request, conversation_id, reformulated_query)
+        
+        # Note: conversation_id and reformulated_query are now passed directly to process_question
+        # and handled in the QuestionHandler, so no need to set them afterward
+        
+        # Save assistant response to history AFTER processing (always save for any conversation)
+        chat_history_integration.save_assistant_message(
+            conversation_id=conversation_id,
+            assistant_response=response.response,
+            user_id=chat_request.user_id
+        )
         
         # Handle SET_C (ignored) questions - return empty response for frontend
         if response.response_type == "ignored":
@@ -55,8 +149,10 @@ async def chat_endpoint(
                 sources=[],
                 confidence=response.confidence,
                 user_id=response.user_id,
+                conversation_id=response.conversation_id,  # Use from response
                 classification=response.classification,
-                response_type="ignored"
+                response_type="ignored",
+                reformulated_query=response.reformulated_query  # Use from response
             )
         
         return response
@@ -114,10 +210,10 @@ async def get_classification_info() -> Dict[str, Any]:
             "classification_workflow": {
                 "enabled": True,
                 "stages": {
-                    "stage_1": "BERT A - Question type classification (A/B/C/D)",
-                    "stage_2a": "BERT B - Specific question identification for SET_A",
-                    "stage_2b": "Fixed message for SET_B",
-                    "stage_2c": "Silent processing for SET_C",
+                    "stage_1": "BERT A - Question type classification (0/1/2/3)",
+                    "stage_2a": "BERT B - Specific question identification for SET_A (0-25) and SET_B (26-29)",
+                    "stage_2b": "Standard answers lookup for both SET_A and SET_B",
+                    "stage_2c": "Thank you message for SET_C",
                     "stage_2d": "RAG + LLM for SET_D"
                 }
             },

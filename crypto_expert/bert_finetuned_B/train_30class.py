@@ -246,7 +246,9 @@ def main():
     if not validate_classification_logic(data):
         print("警告: 发现分类逻辑错误，但继续训练...")
 
-    # 提取文本和分类信息
+    from augment_utils import augment_text
+    
+    # 提取文本和分类信息（带数据增强）
     texts = []
     labels = []
     class_indices = []
@@ -254,12 +256,35 @@ def main():
     confidences = []
     original_labels = []
 
+    print("\n执行数据增强...")
     for item in data['classifications']:
-        texts.append(item['text'])
-        class_indices.append(item['new_class_index'])
-        class_names.append(item['new_class_name'])
-        confidences.append(item['confidence'])
-        original_labels.append(item['original_label'])
+        # 对每个文本进行增强
+        augmented_texts = augment_text(item['text'])
+        for aug_text in augmented_texts:
+            texts.append(aug_text)
+            class_indices.append(item['new_class_index'])
+            class_names.append(item['new_class_name'])
+            confidences.append(item['confidence'])
+            original_labels.append(item['original_label'])
+            # 使用new_class_index作为标签
+            labels.append(item['new_class_index'])
+    
+    # 验证数据一致性
+    print(f"\n数据增强后的统计:")
+    print(f"文本数量: {len(texts)}")
+    print(f"标签数量: {len(labels)}")
+    print(f"类别索引数量: {len(class_indices)}")
+    
+    if not (len(texts) == len(labels) == len(class_indices)):
+        raise ValueError(f"数据不一致: texts={len(texts)}, labels={len(labels)}, class_indices={len(class_indices)}")
+    
+    # 显示增强后的样本示例
+    print("\n增强后的样本示例:")
+    for i in range(min(3, len(texts))):
+        print(f"文本: {texts[i]}")
+        print(f"标签: {labels[i]}")
+        print(f"类别名: {class_names[i]}")
+        print("---")
         
         # 根据original_label决定分类范围
         original_label = item['original_label']
@@ -275,8 +300,7 @@ def main():
             if not (26 <= new_class_index <= 29):
                 print(f"警告: original_label=1但new_class_index={new_class_index}不在26-29范围内")
         
-        # 使用new_class_index作为标签
-        labels.append(new_class_index)
+        # 标签已在数据增强循环中添加
 
     print(f"处理后的数据量: {len(texts)}")
     print(f"类别数量: {len(set(labels))}")
@@ -1020,13 +1044,38 @@ def main():
 
     # 测试一些例子
     test_examples = [
-        "今日U換港咩價？",  # original_label=1, new_class_index=26 (Rate Inquiry)
-        "你好，我想買USDT",  # original_label=0, new_class_index=22 (Trading Process)
-        "請問你地營業時間係幾點？",  # original_label=0, new_class_index=11 (Branch Locations)
-        "我想預約今日下午3點",  # original_label=1, new_class_index=29 (Make a Reservation)
-        "USDT係咪乾淨嘅？",  # original_label=0, new_class_index=1 (USDT Cleanliness)
-        "今日匯率係幾多？",  # original_label=1, new_class_index=26 (Rate Inquiry)
-        "When I send the coins to your wallet, how long does it usually take to arrive? I would be sending USDT",  # original_label=0, new_class_index=22 (Trading Process)
+        # Rate Inquiry 测试
+        "今日U換港咩價？",  # 中文问号
+        "今日U換港咩價?",   # 英文问号
+        "今日U換港咩價",    # 无标点
+        
+        # Trading Process 测试
+        "你好，我想買USDT？",  # 中文问号
+        "你好，我想買USDT?",   # 英文问号
+        "你好，我想買USDT",    # 无标点
+        
+        # Branch Locations 测试
+        "請問你地營業時間係幾點？",  # 中文问号
+        "請問你地營業時間係幾點?",   # 英文问号
+        "請問你地營業時間係幾點",    # 无标点
+        
+        # Make a Reservation 测试
+        "我想預約今日下午3點。",  # 中文句号
+        "我想預約今日下午3點.",   # 英文句号
+        "我想預約今日下午3點",    # 无标点
+        
+        # USDT Cleanliness 测试
+        "USDT係咪乾淨嘅？",  # 中文问号
+        "USDT係咪乾淨嘅?",   # 英文问号
+        "USDT係咪乾淨嘅",    # 无标点
+        
+        # 英文测试用例
+        "What is the current USDT rate?",  # 英文问号
+        "What is the current USDT rate",   # 无标点
+        "When can I visit your store?",     # 英文问号
+        "When can I visit your store",      # 无标点
+        "How long does the transfer take?", # 英文问号
+        "How long does the transfer take"   # 无标点
     ]
 
     print("\n测试预测功能:")

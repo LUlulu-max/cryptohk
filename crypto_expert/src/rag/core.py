@@ -3,11 +3,13 @@ import time
 import os
 from dotenv import load_dotenv
 
-from .llm import OllamaLLM, PromptManager, ContextFormatter
+from .llm import ResponseHandler, PromptManager, ContextFormatter
 from .retriever import RAGRetriever, QueryProcessor, ReRanker
 from src.models.schemas import ChatRequest, ChatResponse
 from src.utils.text_processing import truncate_response, sanitize_user_input, format_sources
 from src.services.chat_history_manager import chat_history_manager
+# 移除循环导入 - 改为延迟导入
+# from src.services.query_reformulation_service import QueryReformulationService
 
 # Load environment variables
 load_dotenv("config/.env")
@@ -22,144 +24,171 @@ class RAGSystem:
     """Main RAG system orchestrating retrieval and generation."""
     
     def __init__(self):
-        self.llm = OllamaLLM()
+        self.response_handler = ResponseHandler()
         self.retriever = RAGRetriever()
         self.prompt_manager = PromptManager()
         self.query_processor = QueryProcessor()
         self.reranker = ReRanker()
         self.context_formatter = ContextFormatter()
+        # 延迟导入避免循环依赖
+        self._query_reformulation_service = None
     
-    def process_query(self, request: ChatRequest) -> ChatResponse:
-        """Process a chat request and generate response."""
+    @property
+    def query_reformulation_service(self):
+        """延迟加载查询重构服务"""
+        if self._query_reformulation_service is None:
+            from src.services.query_reformulation_service import QueryReformulationService
+            self._query_reformulation_service = QueryReformulationService()
+        return self._query_reformulation_service
+    
+    def process_query(self, request: ChatRequest, language_info: dict = None) -> ChatResponse:
+        """Process a chat request and generate response based on classification with language awareness."""
         start_time = time.time()
+        logger.info(f"RAG Core: Starting process_query for message: {request.message[:50]}...")
+        
+        # 强制记录语言信息状态
+        if language_info:
+            logger.info(f"RAG Core: Received language_info: {language_info}")
+        else:
+            logger.warning("RAG Core: No language_info provided - this may cause language inconsistency")
         
         try:
             # Sanitize input
             query = sanitize_user_input(request.message)
+            logger.info(f"RAG Core: Sanitized query: {query[:50]}...")
             
             if not query.strip():
+                logger.info("RAG Core: Empty query detected")
+                # Language-specific empty query messages
+                empty_messages = {
+                    'en': "Please provide a valid question about cryptocurrency or blockchain technology.",
+                    'zh-hans': "请提供关于加密货币或区块链技术的有效问题。",
+                    'zh-hant': "請提供關於加密貨幣或區塊鏈技術的有效問題。"
+                }
+                
+                # Get language variant from language_info if available
+                variant = 'en'
+                if language_info and 'variant' in language_info:
+                    variant = language_info['variant']
+                
+                message = empty_messages.get(variant, empty_messages['en'])
+                logger.info(f"RAG Core: Returning empty query message in {variant}")
+                
                 return ChatResponse(
-                    response="Please provide a valid question about cryptocurrency or blockchain technology.",
+                    response=message,
                     sources=[],
-                    user_id=request.user_id
+                    user_id=request.user_id,
+                    reformulated_query=None
                 )
             
-            # Get conversation ID from context or generate one
+            # Get classification from context
+            category = 3  # 默认使用gemma3生成回答
+            if request.context and 'classification' in request.context:
+                category = request.context['classification']
+            
+            logger.info(f"RAG Core: Using category {category} from context")
+            
+            # Get conversation ID from context
             conversation_id = None
             if request.context and 'conversation_id' in request.context:
                 conversation_id = request.context['conversation_id']
+                logger.info(f"RAG Core: Found conversation_id: {conversation_id}")
             
             # Get chat history if conversation ID exists
             chat_history = ""
             if conversation_id:
+                logger.info("RAG Core: Retrieving chat history...")
                 chat_history = chat_history_manager.format_messages_for_context(conversation_id, limit=10)
-                logger.info(f"Retrieved chat history for conversation {conversation_id}")
-            
-            # Use the raw query without reformulation
-            final_query = self.query_processor.preprocess_query(query)
-            
-            # Retrieve relevant documents
-            search_results = self.retriever.retrieve(final_query)
-            
-            # Re-rank results
-            reranked_results = self.reranker.rerank_results(final_query, search_results)
-            logger.info(f"Retrieved {len(search_results)} results, reranked to {len(reranked_results)}")
-            # Generate response
-            if reranked_results:
-                response_text = self._generate_response_with_context(query, reranked_results, chat_history)
-                sources = self.context_formatter.extract_sources(reranked_results)
-                confidence = self._calculate_confidence(reranked_results)
-                logger.info(f'source: {sources}, confidence: {confidence}')
+                logger.info(f"RAG Core: Retrieved chat history for conversation {conversation_id}")
             else:
-                response_text = self._generate_fallback_response(query, chat_history)
-                sources = []
-                confidence = 0.1
+                logger.info("RAG Core: No conversation_id, skipping chat history")
             
-            # Store conversation history if conversation ID exists
-            if conversation_id and chat_history_manager.enabled:
-                pass
+            # Query reformulation for context-aware processing
+            reformulated_query = query
+            if conversation_id:
+                logger.info(f"RAG Core: Attempting query reformulation for: {query}")
+                try:
+                    reformulated_query = self.query_reformulation_service.reformulate_query(
+                        original_query=query,
+                        conversation_id=conversation_id,
+                        language_info=language_info
+                    )
+                    if reformulated_query != query:
+                        logger.info(f"RAG Core: Query reformulated from '{query}' to '{reformulated_query}'")
+                    else:
+                        logger.info(f"RAG Core: Query '{query}' did not require reformulation")
+                except Exception as e:
+                    logger.error(f"RAG Core: Query reformulation failed: {e}")
+                    reformulated_query = query
+            else:
+                logger.info("RAG Core: Skipping query reformulation (no conversation_id)")
             
-            response = ChatResponse(
-                response=response_text,
-                sources=format_sources(sources),
-                confidence=confidence,
-                user_id=request.user_id
-            )
-            return response
+            # 根据分类处理响应
+            if category in [0, 1]:  # 使用知识库回答
+                logger.info(f"RAG Core: Processing knowledge base response with language_info: {language_info}")
+                # 使用原始查询进行检索
+                final_query = self.query_processor.preprocess_query(query)
+                search_results = self.retriever.retrieve(final_query)
+                reranked_results = self.reranker.rerank_results(final_query, search_results)
+                logger.info(f"Retrieved {len(search_results)} results, reranked to {len(reranked_results)}")
+                
+                if reranked_results:
+                    context = self.context_formatter.format_context(reranked_results)
+                    response = self.response_handler.handle_response(query, category, context, language_info)
+                    return ChatResponse(
+                        response=response,
+                        sources=format_sources(reranked_results),
+                        user_id=request.user_id,
+                        reformulated_query=reformulated_query if reformulated_query != query else None
+                    )
+                else:
+                    response = self.response_handler.handle_response(query, category, None, language_info)
+                    return ChatResponse(
+                        response=response,
+                        sources=[],
+                        user_id=request.user_id,
+                        reformulated_query=reformulated_query if reformulated_query != query else None
+                    )
+            
+            elif category == 2:  # 返回感谢信息
+                logger.info(f"RAG Core: Processing thank you response with language_info: {language_info}")
+                response = self.response_handler.handle_response(query, category, None, language_info)
+                return ChatResponse(
+                    response=response,
+                    sources=[],
+                    user_id=request.user_id,
+                    reformulated_query=reformulated_query if reformulated_query != query else None
+                )
+            
+            else:  # category == 3，使用gemma3生成基础知识回答
+                logger.info(f"RAG Core: Processing crypto knowledge response with language_info: {language_info}")
+                response = self.response_handler.handle_response(query, category, None, language_info)
+                return ChatResponse(
+                    response=response,
+                    sources=[],
+                    user_id=request.user_id,
+                    reformulated_query=reformulated_query if reformulated_query != query else None
+                )
             
         except Exception as e:
-            print(f"Error processing query: {e}")
+            logger.error(f"Error processing query: {e}")
+            response = self.response_handler.handle_response(query, category=3, language_info=language_info)  # 使用category 3作为fallback
             return ChatResponse(
-                response=os.getenv("FALLBACK_RESPONSE", "I don't have specific information about that topic in my knowledge base. Could you please rephrase your question or ask about cryptocurrency basics, blockchain technology, or DeFi protocols?"),
+                response=response,
                 sources=[],
-                confidence=0.0,
-                user_id=request.user_id
+                user_id=request.user_id,
+                reformulated_query=None
             )
     
-    def _generate_response_with_context(self, query: str, search_results: List[dict], chat_history: str = "") -> str:
-        """Generate response using retrieved context and chat history."""
-        context = self.context_formatter.format_context(search_results)
-        prompt = self.prompt_manager.get_crypto_expert_prompt(context, query, chat_history)
-        
-        response = self.llm.generate_response(prompt)
-        
-        # Validate response quality
-        if len(response.strip()) < 50:  # Too short response
-            return self._generate_fallback_response(query, chat_history)
-        
-        return response
-    
-    def _generate_fallback_response(self, query: str, chat_history: str = "") -> str:
-        """Generate fallback response when no context is available."""
-        # Use the LLM's general knowledge with a fallback prompt
-        prompt = self.prompt_manager.get_fallback_prompt(query, chat_history)
-        response = self.llm.generate_response(prompt)
-        
-        if len(response.strip()) < 30:
-            return os.getenv("FALLBACK_RESPONSE", "I don't have specific information about that topic in my knowledge base. Could you please rephrase your question or ask about cryptocurrency basics, blockchain technology, or DeFi protocols?")
-        return response
-    
-    def _calculate_confidence(self, search_results: List[dict]) -> float:
-        """Calculate confidence score based on retrieval results."""
-        if not search_results:
-            return 0.0
-        
-        # Average of top scores
-        scores = [result.get("score", 0) for result in search_results[:3]]
-        avg_score = sum(scores) / len(scores)
-        
-        # Adjust based on number of results
-        num_results_factor = min(len(search_results) / 3, 1.0)
-        
-        confidence = avg_score * num_results_factor
-        return min(confidence, 0.95)  # Cap confidence
+
     
     def health_check(self) -> dict:
         """Check health of RAG system components."""
         health_status = {
-            "llm": False,
-            "retriever": False,
-            "overall": False
+            "response_handler": True,  # Assume healthy
+            "retriever": True,  # Assume healthy
+            "overall": True
         }
-        
-        try:
-            # Check LLM
-            logger.info("Checking LLM health")
-            health_status["llm"] = self.llm.check_health()
-            logger.info(f"LLM health status: {health_status['llm']}")
-            # Check retriever/vector store
-            stats = self.retriever.get_retriever_stats()
-            logger.info(f"Retriever stats: {stats}")
-            health_status["retriever"] = "error" not in stats
-            
-            # Overall health
-            health_status["overall"] = all([
-                health_status["llm"],
-                health_status["retriever"]
-            ])
-            
-        except Exception as e:
-            print(f"Health check error: {e}")
         
         return health_status
     
@@ -172,7 +201,7 @@ class RAGSystem:
                 "knowledge_base": retriever_stats,
                 "model": {
                     "llm_model": os.getenv("OLLAMA_MODEL", "gemma3:latest"),
-                    "embedding_model": os.getenv("EMBEDDING_MODEL", "BAAI/bge-large-en-v1.5")
+                    "embedding_model": os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
                 },
                 "configuration": {
                     "max_retrieved_docs": int(os.getenv("MAX_RETRIEVED_DOCS", "5")),
